@@ -10,11 +10,17 @@
 // open on a named program/venue/club/price, never a generic "Chicagoland
 // has options" frame, even when — especially when — the underlying data
 // is rich enough to support one.
+import type { FaqItem } from "./schema";
+
 export type ActivityPageDef = {
   slug: string;
   tag: string;
   h1: string;
   intro: string;
+  // Hand-authored FAQs for an activity worth the extra research (mirrors
+  // CityDef.extraFaqs) -- rendered ahead of the generic computed pair every
+  // activity page gets. Reserved, not filled in by default.
+  faqs?: FaqItem[];
 };
 
 export const ACTIVITY_PAGES: ActivityPageDef[] = [
@@ -31,6 +37,28 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
     h1: "Fitness Classes for Seniors in Chicagoland",
     intro:
       "Round Lake Area Park District's Senior Activities program runs chair yoga, Zumba Gold, and seated Strength and Stretch out of the Robert W. Rolek Community Center, and Skokie Park District's Active Adults hub adds Tai Chi Chih plus both Active Adult and Deep Water Aerobics at the pool — two of 83 fitness listings spanning every county.",
+    faqs: [
+      {
+        question: "Are fitness classes for seniors in Chicagoland actually free?",
+        answer:
+          "Most are. The large majority of park district Active Adult and senior-center fitness classes are either free or included in a low annual membership (often $10-$35/year); some charge a small per-class or per-session drop-in fee instead. Each listing states its own cost.",
+      },
+      {
+        question: "What kinds of fitness classes do senior centers and park districts typically run?",
+        answer:
+          "Chair yoga, Zumba Gold, tai chi, strength and balance classes, water aerobics, and general 'Active Adult' fitness are the most common. Several, like Skokie Park District's Active Adults hub, run multiple formats out of one facility.",
+      },
+      {
+        question: "Do I need a SilverSneakers or Medicare fitness benefit to join?",
+        answer:
+          "No. Most classes on this page are open to anyone 50+ regardless of insurance, though some locations -- like the Lemont Park District's CORE Fitness & Aquatic Complex -- also happen to accept SilverSneakers and similar Medicare fitness benefits at no extra cost.",
+      },
+      {
+        question: "Is there a minimum age to join a senior fitness class?",
+        answer:
+          "It varies by program, typically 50-62 -- check each listing's age eligibility, since several park districts set their own cutoff independent of Medicare's 65.",
+      },
+    ],
   },
   {
     slug: "senior-day-trips",

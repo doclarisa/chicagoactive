@@ -6,7 +6,9 @@ import { COUNTIES } from "@/lib/counties";
 import { DAYS } from "@/lib/days";
 import ListingCard from "@/components/ListingCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { itemListSchema } from "@/lib/schema";
+import PageFaq from "@/components/PageFaq";
+import { itemListSchema, type FaqItem } from "@/lib/schema";
+import { buildPageFaq } from "@/lib/pageFaq";
 
 type SearchParams = {
   county?: string;
@@ -15,18 +17,41 @@ type SearchParams = {
   day?: string;
 };
 
-const DESCRIPTION =
-  "Browse free and low-cost things to do for active adults 50+ across Chicagoland — filter by county, category, cost, and day.";
+const PAGE_FAQS: FaqItem[] = [
+  {
+    question: "Is everything in this directory really free?",
+    answer:
+      "No, and we don't claim it is. Most listings are free or low-cost, but some -- like discounted museum admission days -- genuinely charge a fee. Use the cost filter below (Free / $ / $$) to see only what matches your budget.",
+  },
+  {
+    question: "How do I find something specific to my town or neighborhood?",
+    answer:
+      "Filter by county below, or browse by area from the homepage -- every Chicagoland city and Chicago neighborhood with its own listings has a dedicated page grouping everything nearby.",
+  },
+  {
+    question: "How often is this directory updated?",
+    answer:
+      "Listings are checked against the organization's own website and re-verified periodically; each listing page shows when it was last verified. Programs change -- always confirm current hours and cost directly with the organizer before visiting.",
+  },
+];
 
 // Canonical points at the unfiltered page regardless of ?county/?category/
-// etc. — filter combinations are the same content, not distinct pages,
-// so this avoids duplicate-content signals from the query params.
-export const metadata: Metadata = {
-  title: "Directory",
-  description: DESCRIPTION,
-  alternates: { canonical: "/directory" },
-  openGraph: { title: "Directory | Active Chicagoland", description: DESCRIPTION },
-};
+// etc. — filter combinations are the same content, not distinct pages, so
+// this avoids duplicate-content signals from the query params. Title/
+// description are computed from the live total rather than a static
+// string -- a bare "Directory" told a searcher nothing about scope.
+export async function generateMetadata(): Promise<Metadata> {
+  const all = await getPublishedListingsSafe();
+  const year = new Date().getFullYear();
+  const title = `Chicagoland Senior Activities Directory (${year}) — ${all.length} Free & Low-Cost Programs`;
+  const description = `Browse all ${all.length} free and low-cost activities for active adults 50+ across Chicagoland -- filter by county, category, cost, and day.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: "/directory" },
+    openGraph: { title, description },
+  };
+}
 
 const selectClass =
   "min-h-12 rounded-pill border border-flag-blue-tint-2 bg-white px-4 text-base font-semibold text-ink focus:border-flag-blue";
@@ -60,6 +85,7 @@ export default async function DirectoryPage({
   });
 
   const hasFilters = Boolean(county || category || cost || day);
+  const faqItems = [...PAGE_FAQS, ...buildPageFaq(all)];
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
@@ -77,7 +103,8 @@ export default async function DirectoryPage({
       <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Directory", path: "/directory" }]} />
       <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Directory</h1>
       <p className="mt-2 text-lg text-ink-muted">
-        Free and low-cost things to do, all across Chicagoland.
+        {all.length} free and low-cost activities for active adults 50+, all across Chicagoland —
+        filter by county, category, cost, or day below.
       </p>
 
       <form
@@ -171,6 +198,8 @@ export default async function DirectoryPage({
           ))}
         </ul>
       )}
+
+      {!hasFilters && <PageFaq items={faqItems} />}
     </main>
   );
 }

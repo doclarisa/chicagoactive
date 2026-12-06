@@ -5,7 +5,9 @@ import { ACTIVITY_PAGES, activityPageBySlug } from "@/lib/activityPages";
 import { chicagoCellByTag, countyCellBySlugs } from "@/lib/activityCounties";
 import ListingCard from "@/components/ListingCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageFaq from "@/components/PageFaq";
 import { itemListSchema } from "@/lib/schema";
+import { buildPageFaq } from "@/lib/pageFaq";
 
 const GROUP_CAP = 6;
 
@@ -63,6 +65,11 @@ export default async function ActivityPage({
   const tagged = listings.filter(
     (l) => Array.isArray(l.activities) && (l.activities as string[]).includes(page.tag),
   );
+
+  // Hand-authored FAQs (when present for this activity) answer the real
+  // query first; the generic computed pair still runs after, same pattern
+  // as the city/category pages' buildPageFaq.
+  const faqItems = [...(page.faqs ?? []), ...buildPageFaq(tagged)];
 
   const dfssCount = tagged.filter((l) => l.citySlug === "chicago" && l.neighborhoodSlug !== "").length;
   const chicagoCitywide = tagged.filter((l) => l.citySlug === "chicago" && l.neighborhoodSlug === "");
@@ -185,6 +192,8 @@ export default async function ActivityPage({
           </section>
         );
       })}
+
+      <PageFaq items={faqItems} />
     </main>
   );
 }

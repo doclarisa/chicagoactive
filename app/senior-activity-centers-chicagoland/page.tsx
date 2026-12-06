@@ -2,9 +2,33 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedListingsSafe } from "@/lib/db";
 import { COUNTIES } from "@/lib/counties";
-import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
+import { breadcrumbSchema, itemListSchema, type FaqItem } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CostBadge from "@/components/CostBadge";
+import PageFaq from "@/components/PageFaq";
+
+const PAGE_FAQS: FaqItem[] = [
+  {
+    question: "What's the difference between a senior center and a park district senior program?",
+    answer:
+      "A senior center (run by a city, village, or township) is usually a dedicated building with daily drop-in hours and its own full calendar. Park district senior programming is usually a set of classes offered inside a larger rec center that serves all ages. Many towns have both — this page covers the dedicated centers.",
+  },
+  {
+    question: "Do I have to live in the town to use its senior center?",
+    answer:
+      "It varies by center. Some, like the Village of Schaumburg's Senior Center (The Barn), explicitly welcome seniors from neighboring towns; others charge non-residents a higher fee or require residency. Each listing notes residency rules when the organization states them.",
+  },
+  {
+    question: "Is there an age minimum to join a senior center?",
+    answer:
+      "Most set a minimum between 50 and 62, with 55 and 60 the most common. A few explicitly welcome younger members in their late 50s alongside seniors 60+. Check each listing's age eligibility for the exact cutoff.",
+  },
+  {
+    question: "How do I find the senior center closest to me?",
+    answer:
+      "Browse the county sections below, or use the directory's county filter to narrow by location. Each listing also links to the center's own site or phone number so you can confirm current hours before visiting.",
+  },
+];
 
 // A dedicated hub for a broader, distinct search phrase ("senior activity
 // centers") than the existing /category/senior-center-events page targets
@@ -66,9 +90,11 @@ export default async function SeniorActivityCentersPage() {
       <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{TITLE}</h1>
 
       <p className="mt-4 text-lg leading-relaxed text-ink">
-        {centers.length} senior centers and township senior offices across Chicagoland, grouped by
-        county — each one a real, verified organization with its own calendar of card games, fitness
-        classes, bingo, day trips, and drop-in socializing. See the full{" "}
+        GENCenter in Des Plaines and the Evergreen Park Office of Citizens&apos; Services Senior
+        Center are two of the {centers.length} senior centers and township senior offices across
+        Chicagoland in this directory, grouped below by county — each one a real, verified
+        organization with its own calendar of card games, fitness classes, bingo, day trips, and
+        drop-in socializing. See the full{" "}
         <Link href="/category/senior-center-events" className="font-semibold text-flag-blue-ink no-underline hover:underline">
           senior center events directory →
         </Link>{" "}
@@ -102,6 +128,8 @@ export default async function SeniorActivityCentersPage() {
           </ul>
         </section>
       ))}
+
+      <PageFaq items={PAGE_FAQS} />
 
       <p className="mt-14 border-t border-flag-blue-tint-2 pt-6 text-base text-ink-muted">
         Every listing above links to its own page with hours, registration, and accessibility details,
