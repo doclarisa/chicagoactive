@@ -71,6 +71,25 @@ export default async function Home() {
         </p>
       </div>
 
+      {/* Seasonal, time-sensitive callout -- the holiday-events post runs
+          through early January 2027. Remove or swap this section once the
+          season ends rather than leaving a stale date-bound link on the
+          homepage. */}
+      <section className="mt-12 text-center">
+        <Link
+          href="/blog/winter-holiday-events-seniors-chicagoland-2026"
+          className="mx-auto flex max-w-xl flex-col gap-1 rounded-card bg-flag-blue-tint p-5 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
+        >
+          <span className="text-base font-semibold text-flag-blue-ink">🎄 Holiday season is here</span>
+          <span className="text-lg font-bold text-ink">
+            Holiday lights, markets &amp; flower shows for seniors (2026) →
+          </span>
+          <span className="text-base text-ink-muted">
+            Real dates, prices, and senior-friendly tips through early January
+          </span>
+        </Link>
+      </section>
+
       <section className="mt-16">
         <h2 className="text-center text-2xl font-extrabold tracking-tight text-ink">
           Browse by category

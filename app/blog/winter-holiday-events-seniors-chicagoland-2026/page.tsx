@@ -2,11 +2,35 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { breadcrumbSchema, articleSchema } from "@/lib/schema";
+import { breadcrumbSchema, articleSchema, type FaqItem } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageFaq from "@/components/PageFaq";
 import { BLOG_POSTS } from "@/lib/blog";
 
 const POST = BLOG_POSTS.find((p) => p.slug === "winter-holiday-events-seniors-chicagoland-2026")!;
+
+const FAQS: FaqItem[] = [
+  {
+    question: "Which Chicagoland holiday events are free for seniors?",
+    answer:
+      "The Christkindlmarket (all three locations), Chicago's Christmas Tree Lighting, and the Lincoln Park Conservatory winter flower show are all free. Garfield Park Conservatory is free for Chicago residents and $5 for seniors 65+ from outside the city. Lincoln Park Zoo's ZooLights is free on Mondays with registration.",
+  },
+  {
+    question: "Which of these events are easiest for someone who doesn't want to walk far or stand in the cold?",
+    answer:
+      "Both conservatories -- Garfield Park and Lincoln Park -- are entirely indoors and warm. The Christkindlmarket locations are outdoors but compact. If you want an outdoor light walk, the Morton Arboretum's Illumination trail is described as ADA-accessible.",
+  },
+  {
+    question: "Do any of these holiday light shows offer a senior discount?",
+    answer:
+      "Not as a standard discount at most of them -- Garfield Park Conservatory is the exception, at $5 for seniors 65+ from outside Chicago (free for residents). For the ticketed light shows (Illumination, Holiday Magic, Lightscape), check each one's own site, since pricing and any senior rate can change year to year.",
+  },
+  {
+    question: "When do these events end for the season?",
+    answer:
+      "Most run through early January 2027 -- ZooLights, Illumination at the Morton Arboretum, Holiday Magic at Brookfield Zoo, and Lightscape at the Chicago Botanic Garden all wrap up around January 2-3. The Christkindlmarket locations close earlier, between Christmas Eve and New Year's Eve depending on the site.",
+  },
+];
 
 export const metadata: Metadata = {
   title: POST.title,
@@ -391,6 +415,8 @@ export default function WinterHolidayEventsPost() {
           announcements. Things change — please check before you go.
         </p>
       </article>
+
+      <PageFaq items={FAQS} />
 
       <section className="mt-14 border-t border-flag-blue-tint-2 pt-8">
         <h2 className="text-xl font-bold text-ink">Keep exploring</h2>
