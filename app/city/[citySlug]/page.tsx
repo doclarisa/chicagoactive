@@ -78,7 +78,10 @@ export default async function CityPage({
   const all = await getPublishedListingsSafe();
 
   const own = all.filter((l) => l.citySlug === city.slug);
-  const faqItems = buildPageFaq(own);
+  // Named-entity FAQs (when hand-authored for this city) answer the actual
+  // long-tail query first; the generic computed pair still runs after so
+  // every city page keeps at least those two.
+  const faqItems = [...(city.extraFaqs ?? []), ...buildPageFaq(own)];
   const lastVerified = formatLastVerified(own);
 
   const ownPoints: GeoPoint[] = own

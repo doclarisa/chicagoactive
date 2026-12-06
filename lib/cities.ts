@@ -1,3 +1,5 @@
+import type { FaqItem } from "./schema";
+
 // Stage 2 Wave 1 — cities with 2+ own listings, cleared for a /city/[slug]
 // page. Below this bar, a city stays filter-only on /directory (no URL) —
 // "we do not build a page we can't fill." intro is hand-written from each
@@ -11,6 +13,12 @@ export type CityDef = {
   slug: string;
   county: string;
   intro: string;
+  // Hand-authored, named-entity FAQs that answer a specific real query
+  // (e.g. "is there a senior center in Schaumburg") rather than the generic
+  // computed "Is it free?" / "Do I need to register?" pair every city page
+  // gets from buildPageFaq -- reserved for cities worth the extra research,
+  // not filled in by default.
+  extraFaqs?: FaqItem[];
 };
 
 export const CITIES: CityDef[] = [
@@ -272,6 +280,28 @@ export const CITIES: CityDef[] = [
     county: "Cook",
     intro:
       "Schaumburg Park District's Senior Center runs daily drop-in games (bocce, billiards, canasta, bridge), weekly pickleball, a 50+ indoor softball league, and a 55+ golf league, and the township library hosts a monthly Memory Café for people living with dementia and their caregivers. Schaumburg Township District Library runs well over a thousand adult programs a year, and the Village of Schaumburg's Senior Center — The Barn — serves daily meals and activities for seniors from Schaumburg and nearby communities.",
+    extraFaqs: [
+      {
+        question: "Is there a senior center in Schaumburg, IL?",
+        answer:
+          "Yes, two. The Village of Schaumburg runs The Barn at 231 S Civic Drive, with daily meals and activities (sign up by the day or month). Separately, the Schaumburg Park District runs its own Senior Center at 505 N. Springinsguth Road, with daily drop-in games, pickleball, and fitness classes — no meals, but no sign-up required either.",
+      },
+      {
+        question: "What is The Barn senior center in Schaumburg?",
+        answer:
+          "The Barn is the Village of Schaumburg's senior center at 231 S Civic Drive. It welcomes seniors and residents with disabilities from Schaumburg, Hoffman Estates, Schaumburg Township, and nearby communities for daily meals and activities — joining an activity requires signing up for that day's lunch too.",
+      },
+      {
+        question: "What is the Schaumburg Memory Café?",
+        answer:
+          "A free monthly gathering run by Schaumburg Township District Library at the Central Library (130 S. Roselle Road), for people living with dementia or memory loss along with a caregiver. It meets the first Tuesday of the month, 10-11:30am, and pairs social time with a themed activity and light refreshments.",
+      },
+      {
+        question: "Does Schaumburg Township's Disability & Senior Services serve Schaumburg residents?",
+        answer:
+          "Yes — despite the office being based in Hoffman Estates, Schaumburg Township's Disability & Senior Services covers the whole township, including Schaumburg, Hoffman Estates, Hanover Park, Roselle, and Elk Grove Village. It runs $5 drop-in fitness classes (Zumba Gold, Chair Yoga, Tai Chi, and more), a walking group, and day trips.",
+      },
+    ],
   },
   {
     name: "Franklin Park",
