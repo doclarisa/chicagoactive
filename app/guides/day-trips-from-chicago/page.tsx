@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DAY_TRIPS, type DayTrip } from "@/lib/dayTrips";
 import { ORGANIZED_TRIP_PROVIDERS, COUNTY_SPOKES } from "@/lib/organizedTrips";
-import { breadcrumbSchema, touristAttractionSchema } from "@/lib/schema";
+import { breadcrumbSchema, touristAttractionSchema, type FaqItem } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import AffiliateLink from "@/components/AffiliateLink";
+import PageFaq from "@/components/PageFaq";
 
 // Title/description deliberately lead with "Senior Trips" as an adjacent
 // phrase -- GSC showed this page ranking #9-10 for "seniors trips" (32
@@ -33,6 +34,29 @@ const REGION_LABELS: Record<DayTrip["region"], string> = {
   South: "South — Indiana Dunes & Starved Rock",
 };
 const REGION_ORDER: DayTrip["region"][] = ["North", "West", "South"];
+
+const FAQS: FaqItem[] = [
+  {
+    question: "What's the best day trip from Chicago for seniors who don't want to drive?",
+    answer:
+      "Milwaukee is the only drive-yourself destination on this page reachable by train -- the Amtrak Hiawatha runs 7-9 times daily, about 1h15m-1h25m each way, dropping you downtown near the Art Museum and Historic Third Ward. If you'd rather not handle any transportation yourself, an organized group bus trip run by a park district, township, or tour company (browse by county above) handles the whole day, driving included.",
+  },
+  {
+    question: "Which of these day trips are good for someone with limited mobility?",
+    answer:
+      "Milwaukee, the Morton Arboretum, Chicago Botanic Garden, and Naper Settlement are the most accessible -- flat, paved paths or sidewalks throughout, with no hiking required. Starved Rock State Park is the opposite: its canyon trails involve staircases and uneven terrain, with no ADA route past the Visitor Center and Lodge grounds. Each destination's \"Walking & accessibility\" section above gives the honest specifics.",
+  },
+  {
+    question: "What's the difference between this guide and the senior bus trips guide?",
+    answer:
+      "This page covers both options side by side: organized group trips and destinations to visit yourself. The dedicated senior bus trips guide goes deeper on just the organized-trip side -- how pricing and booking actually work, and the destinations that come up again and again on real trip calendars.",
+  },
+  {
+    question: "How far in advance should I book an organized senior day trip?",
+    answer:
+      "It varies by organizer, but popular seasonal trips -- holiday light tours, casino trips, Cubs/Sox games -- can fill up weeks ahead. Seats are typically first-come, first-served once registration opens, so check the organizer's own calendar or call as soon as a trip is announced rather than waiting.",
+  },
+];
 
 export default function DayTripsPage() {
   const crumbs = [
@@ -280,6 +304,8 @@ export default function DayTripsPage() {
           );
         })}
       </section>
+
+      <PageFaq items={FAQS} />
 
       <p className="mt-14 border-t border-flag-blue-tint-2 pt-6 text-base text-ink-muted">
         Organized-trip programs and destinations above were checked against each organization&apos;s own
