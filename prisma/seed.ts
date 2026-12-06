@@ -499,6 +499,9 @@ const listings = [
     registration: "Reserve free/discount tickets online at artic.edu",
     accessibility: "Wheelchair accessible; free coat and bag check",
     sourceUrl: "https://www.artic.edu/visit/free-admission",
+    metaTitleOverride: "Art Institute of Chicago: Senior Discount & Free Days",
+    metaDescriptionOverride:
+      "Seniors get discounted admission at the Art Institute of Chicago. Illinois residents visit free on Third Thursdays and summer Thursday evenings.",
   },
   {
     name: "Brookfield Zoo Chicago — Senior Admission & Free Days",
@@ -540,6 +543,9 @@ const listings = [
     registration: "Buy parking online in advance for faster entry",
     accessibility: "Wheelchair-accessible paths and tram; free wheelchairs at Visitor Center",
     sourceUrl: "https://www.chicagobotanic.org/visit/free_admission_opportunities",
+    metaTitleOverride: "Chicago Botanic Garden: $10 Senior Parking Tuesdays",
+    metaDescriptionOverride:
+      "Chicago Botanic Garden is free to enter -- seniors 62+ pay just $10 for parking on Tuesdays, plus added discounts for Cook County residents.",
   },
   // --- Library Classes batch (first pass, 7 counties represented) ---
   {
@@ -1988,6 +1994,9 @@ const listings = [
     lat: 42.1920172,
     lng: -88.0829227,
     geoPrecision: "exact",
+    metaTitleOverride: "Ela 50+ Senior Programs — Lake Zurich (Free for Residents)",
+    metaDescriptionOverride:
+      "Ela Township's senior center in Lake Zurich: free membership for residents, fitness classes, day trips, and a subsidized 55+ bus. See the full schedule.",
   },
   {
     name: "Elmwood Park Village Senior's Club",
@@ -2091,6 +2100,9 @@ const listings = [
     lat: 41.720136,
     lng: -87.7013258,
     geoPrecision: "approximate",
+    metaTitleOverride: "Evergreen Park Senior Center: Activities & Schedule",
+    metaDescriptionOverride:
+      "Evergreen Park's senior center schedule: walking, exercise classes, line dancing, card games, and a monthly luncheon -- plus low-cost senior transportation.",
   },
   {
     name: "Forest View Park District Senior Coffee",
@@ -2174,6 +2186,9 @@ const listings = [
     lat: 42.0562238,
     lng: -87.9202188,
     geoPrecision: "exact",
+    metaTitleOverride: "Frisbie Senior Center (Now GENCenter) — Des Plaines",
+    metaDescriptionOverride:
+      "Formerly Frisbie Senior Center, now GENCenter -- 65+ fitness, wellness, and trip programs for older adults in Des Plaines. Open to all.",
   },
   {
     name: "Garfield Ridge Satellite Senior Center",
@@ -2814,6 +2829,9 @@ const listings = [
     lat: 42.2867424,
     lng: -87.9549663,
     geoPrecision: "exact",
+    metaTitleOverride: "Libertyville Senior Center: Activities & Class Schedule",
+    metaDescriptionOverride:
+      "This week's schedule at Libertyville Senior Center: chair yoga, canasta, pickleball, line dancing, and art classes for adults 55 and better.",
   },
   {
     name: "Linda Jackson Center for Senior Citizens (Glendale Heights)",
@@ -8739,6 +8757,9 @@ const listings = [
     sourceUrl: "https://www.rush.edu/services/social-work-and-community-health-services/rush-generations",
     lastVerified: new Date("2026-09-27"),
     qualityNote: "Some individual classes/workshops may carry a small fee, though scholarships are available -- membership itself and most core programming is free.",
+    metaTitleOverride: "Rush Generations: Free 50+ Program at Rush (Chicago)",
+    metaDescriptionOverride:
+      "Rush Generations: a free 50+ membership from Rush University Medical Center -- Zumba Gold, chair yoga, health lectures, and support groups.",
   },
   {
     name: "Mather Community Programs at The Cov",
