@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { prisma } from "@/lib/db";
+import { getListingBySlug, getPublishedListingsSafe } from "@/lib/db";
 import { categoryStyle } from "@/lib/categoryStyles";
 import { CATEGORY_GUIDE_MAP } from "@/lib/categoryGuideMap";
 import { GUIDES } from "@/lib/guides";
@@ -72,7 +72,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const listing = await prisma.listing.findUnique({ where: { slug } });
+  const listing = await getListingBySlug(slug);
   if (!listing) return {};
 
   const place = listing.neighborhood ? `${listing.neighborhood}, ${listing.county} County` : `${listing.county} County`;
@@ -108,7 +108,7 @@ export default async function ListingDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const listing = await prisma.listing.findUnique({ where: { slug } });
+  const listing = await getListingBySlug(slug);
 
   if (!listing) notFound();
 
@@ -184,10 +184,9 @@ export default async function ListingDetail({
 
   // Free internal-linking block: up to 4 other listings, prioritizing same
   // category over same county. Small dataset, so scoring in memory is fine.
-  const others = await prisma.listing.findMany({
-    where: { status: "PUBLISHED", slug: { not: listing.slug } },
-    orderBy: { name: "asc" },
-  });
+  // Reuses the shared cached "all published listings" set (already sorted by
+  // name) instead of a fresh uncached query on every page view.
+  const others = (await getPublishedListingsSafe()).filter((o) => o.slug !== listing.slug);
   const relatedListings = others
     .map((o) => ({
       listing: o,
