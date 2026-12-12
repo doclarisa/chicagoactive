@@ -1,11 +1,35 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { breadcrumbSchema, articleSchema } from "@/lib/schema";
+import { breadcrumbSchema, articleSchema, type FaqItem } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageFaq from "@/components/PageFaq";
 import { BLOG_POSTS } from "@/lib/blog";
 
 const POST = BLOG_POSTS.find((p) => p.slug === "brookfield-zoo-free-winter-days")!;
+
+const FAQS: FaqItem[] = [
+  {
+    question: "Does Brookfield Zoo close for winter?",
+    answer:
+      "No. Brookfield Zoo Chicago stays open year-round, including winter. In fact, every January and February it typically offers free admission on most days -- one of the only times the zoo is both open and free.",
+  },
+  {
+    question: "What are the exact free winter dates at Brookfield Zoo?",
+    answer:
+      "The zoo sets a new free-day schedule every year, usually announced in December. Last winter it was free every day from January 5 through February 28, 2026, except MLK Day and Presidents' Day. Always confirm the current year's dates on the zoo's own Discounts and Free Days page before you go.",
+  },
+  {
+    question: "Is parking also free on Brookfield Zoo's free days?",
+    answer:
+      "No -- the free days only waive general admission. Parking and some special exhibits or indoor attractions still charge their own fee, so budget for that separately.",
+  },
+  {
+    question: "Can I get into Brookfield Zoo free without waiting for a free day?",
+    answer:
+      "Yes, with a library card. Chicago residents 18+ with a CPL card can reserve a free digital pass through Explore More Illinois, and many suburban libraries offer general admission passes through the Museum Adventure Pass program.",
+  },
+];
 
 export const metadata: Metadata = {
   title: POST.title,
@@ -86,9 +110,9 @@ export default function BrookfieldZooFreeWinterDaysPost() {
         </figure>
 
         <p className="mt-6 text-xl leading-relaxed text-ink">
-          Most people think of the zoo as a summer outing: hot pavement, long lines, strollers
-          everywhere. Regulars know a secret. Winter is the best time to go to Brookfield Zoo Chicago —
-          and on select days, it&apos;s free.
+          No, Brookfield Zoo Chicago does not close for winter — it&apos;s open year-round, and most
+          people have it backwards. Regulars know a secret: winter is the best time to go, and on
+          select days, it&apos;s free.
         </p>
 
         <p className="mt-5 text-lg leading-relaxed text-ink">
@@ -278,6 +302,8 @@ export default function BrookfieldZooFreeWinterDaysPost() {
           or call ahead. It takes two minutes and saves you a wasted trip in the cold.
         </p>
       </article>
+
+      <PageFaq items={FAQS} />
 
       <section className="mt-14 border-t border-flag-blue-tint-2 pt-8">
         <h2 className="text-xl font-bold text-ink">Explore the directory</h2>

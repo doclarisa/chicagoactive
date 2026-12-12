@@ -9,6 +9,21 @@ import PageFaq from "@/components/PageFaq";
 
 const PAGE_FAQS: FaqItem[] = [
   {
+    question: "Where can I enroll an older adult in organized senior activities?",
+    answer:
+      "Start with the senior center for wherever they live -- browse the county sections below, or use the directory's county filter. Enrollment varies by center, from simply showing up to a short membership or registration form; check the specific listing for details.",
+  },
+  {
+    question: "Which senior activity centers offer engaging daytime programs?",
+    answer:
+      "Nearly all of them. Most centers on this page run a full weekday slate -- fitness classes, card games, arts and crafts, and social events -- rather than occasional events. GENCenter in Des Plaines (65+ ongoing programs) and the Evergreen Park Office of Citizens' Services Senior Center are two examples with especially packed calendars.",
+  },
+  {
+    question: "Who offers supervised group activities for older adults?",
+    answer:
+      "Every center listed here does -- these are staffed, scheduled programs run by a city, village, township, or park district, not unsupervised drop-in space. Each listing names the specific activities and how to join.",
+  },
+  {
     question: "What's the difference between a senior center and a park district senior program?",
     answer:
       "A senior center (run by a city, village, or township) is usually a dedicated building with daily drop-in hours and its own full calendar. Park district senior programming is usually a set of classes offered inside a larger rec center that serves all ages. Many towns have both — this page covers the dedicated centers.",

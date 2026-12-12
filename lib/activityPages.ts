@@ -161,7 +161,7 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
   {
     slug: "water-aerobics-for-seniors",
     tag: "water-aerobics",
-    h1: "Water Aerobics for Seniors in Chicagoland",
+    h1: "Aqua & Water Aerobics for Seniors in Chicagoland",
     intro:
       "Homewood-Flossmoor Park District's Aqua Aerobics and Aqua Zumba classes at Lions Club Pool don't require any swim experience, and Mt. Prospect Park District's AquaFit includes a Low Intensity class built for arthritis — two of 24 water aerobics listings across the region, most run as general-adult classes rather than age-restricted senior programs.",
   },

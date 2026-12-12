@@ -4,7 +4,7 @@ import { TIER1_GYMS, TOTAL_GYM_COUNT, GYM_SPOKES, countyCounts } from "@/lib/med
 import { breadcrumbSchema, localBusinessSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
-const TITLE = "Chicagoland Gyms That Accept Your Medicare Fitness Benefit";
+const TITLE = "SilverSneakers & Medicare Fitness Gyms in Chicagoland";
 const DESCRIPTION =
   "SilverSneakers, Renew Active, and Silver&Fit gyms near Chicago — which programs each gym actually takes, sorted into honest confidence tiers.";
 

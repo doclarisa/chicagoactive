@@ -2,8 +2,30 @@ import Link from "next/link";
 import { getPublishedListingsSafe } from "@/lib/db";
 import ListingCard from "@/components/ListingCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { itemListSchema } from "@/lib/schema";
+import PageFaq from "@/components/PageFaq";
+import { itemListSchema, type FaqItem } from "@/lib/schema";
+import { buildPageFaq } from "@/lib/pageFaq";
 import { CHICAGO_CELLS } from "@/lib/activityCounties";
+
+// Hand-authored answers to real question-style queries GSC showed ranking
+// 7-11 with 0 clicks -- rendered ahead of the generic computed pair.
+const PAGE_FAQS: FaqItem[] = [
+  {
+    question: "Where can I enroll an older adult in organized senior activities?",
+    answer:
+      "In Chicago, start with one of the city's 20 DFSS neighborhood senior centers (listed below by neighborhood) or a citywide program like Chicago Park District's senior programming or CJE SeniorLife's My Go-To Place. Each one has its own sign-up process, from just showing up to a short registration form -- check the specific listing.",
+  },
+  {
+    question: "Which senior activity centers offer engaging daytime programs?",
+    answer:
+      "All 20 of Chicago's DFSS Regional and Satellite Senior Centers run a daily weekday slate of fitness, computer, art, dance, and social programming, plus the daily Golden Diners lunch. Each center's own listing below details its specific weekly calendar.",
+  },
+  {
+    question: "Who offers supervised group activities for older adults?",
+    answer:
+      "DFSS senior centers, Chicago Park District, and library-run programs all staff their senior programming with their own activity leaders or instructors -- these are scheduled, supervised group activities, not unsupervised drop-in space. Each listing names the specific activities and leader.",
+  },
+];
 
 const DESCRIPTION =
   "Free and low-cost senior programs across Chicago — the city's 20 DFSS neighborhood senior centers plus citywide Park District, library, and museum programs for adults 50+.";
@@ -39,6 +61,7 @@ export default async function ChicagoHub() {
 
   const neighborhoodCenters = listings.filter((l) => l.neighborhoodSlug !== "");
   const citywide = listings.filter((l) => l.neighborhoodSlug === "");
+  const faqItems = [...PAGE_FAQS, ...buildPageFaq(listings)];
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
@@ -130,6 +153,8 @@ export default async function ChicagoHub() {
           </ul>
         </section>
       )}
+
+      <PageFaq items={faqItems} />
     </main>
   );
 }

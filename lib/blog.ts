@@ -87,8 +87,8 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "brookfield-zoo-free-winter-days",
-    title: "Brookfield Zoo Is Free Every Winter — Here's How to Make the Most of It",
-    dek: "Every January and February, Brookfield Zoo Chicago opens its gates for free. The crowds are gone, the polar bears are at their best, and if you can go on a weekday, it may be the best free outing in Chicagoland.",
+    title: "Brookfield Zoo Doesn't Close for Winter — It's Free in Jan. & Feb.",
+    dek: "No, Brookfield Zoo Chicago doesn't close for winter -- it stays open, and every January and February it opens its gates for free. The crowds are gone, the polar bears are at their best, and if you can go on a weekday, it may be the best free outing in Chicagoland.",
     publishedDate: "2026-10-07",
     readingMinutes: 5,
     heroImage: "/blog/brookfield-zoo-free-winter-days-hero.png",
