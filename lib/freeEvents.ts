@@ -22,6 +22,25 @@ export type FreeEvent = {
   lastVerified: string; // YYYY-MM-DD
   blurb: string;
   verifyNotes?: string[];
+  /**
+   * Where this event lands on the month-by-month wall calendar. `start`/`end`
+   * are the best-available next occurrence, inclusive, ISO yyyy-mm-dd.
+   * `displayMode` controls which days within that range get marked:
+   *   - "range": every day in start..end (the event runs continuously)
+   *   - "weekly": only the days matching `weekdays` within start..end
+   *   - "marker": a single highlighted day/weekend, even if `end` differs
+   * `confidence` is "confirmed" when an organizer has published this exact
+   * occurrence; "estimated" when it's a pattern-match from prior years or a
+   * fixed-rule holiday computed from the calendar (Memorial Day, July 4th) —
+   * either way it's shown as a hint to verify, never asserted as official.
+   */
+  calendar?: {
+    start: string;
+    end: string;
+    weekdays?: number[]; // 0=Sun..6=Sat
+    displayMode: "range" | "weekly" | "marker";
+    confidence: "confirmed" | "estimated";
+  };
 };
 
 export const FREE_EVENTS: FreeEvent[] = [
@@ -38,6 +57,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "A German-style holiday market with free admission at all three locations — wooden stalls, mulled wine, and ornaments. The Aurora location is the one actually in the suburbs, with 60+ vendors and easier parking than the Loop.",
     verifyNotes: ["Bring cash — many vendors don't take cards. Confirm each year's exact open/close dates on christkindlmarket.com."],
+    calendar: { start: "2026-11-20", end: "2027-01-03", displayMode: "range", confidence: "confirmed" },
   },
   {
     slug: "zoolights-lincoln-park-zoo",
@@ -51,6 +71,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "Millions of lights across the zoo grounds. Most nights charge admission, but Mondays are free with advance registration (a couple of holiday Mondays are excluded) — the single best-value night to go.",
     verifyNotes: ["Monday exclusions change year to year — check lpzoo.org before counting on a specific Monday."],
+    calendar: { start: "2026-11-21", end: "2027-01-03", weekdays: [1], displayMode: "weekly", confidence: "confirmed" },
   },
   {
     slug: "garfield-park-conservatory-winter-show",
@@ -63,6 +84,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     lastVerified: "2026-11-01",
     blurb:
       "A warm, indoor poinsettia-filled show included with general admission — free for Chicago residents with ID, $5 for seniors 65+ from outside the city. Closed Mondays and Tuesdays; reservations recommended.",
+    calendar: { start: "2026-11-25", end: "2027-01-03", displayMode: "range", confidence: "confirmed" },
   },
   {
     slug: "lincoln-park-conservatory-winter-show",
@@ -74,6 +96,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     sourceUrl: "https://www.chicagoparkdistrict.com/conservatory-flower-shows",
     lastVerified: "2026-11-01",
     blurb: "Completely free, with spots reserved in advance — a warm, quiet greenhouse escape on a cold day.",
+    calendar: { start: "2026-11-25", end: "2027-01-03", displayMode: "range", confidence: "estimated" },
   },
   {
     slug: "brookfield-zoo-free-winter-days",
@@ -87,6 +110,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "Free general admission every day for two full months — the zoo's own quiet season, with cold-weather animals at their most active. Parking still costs money even on free days.",
     verifyNotes: ["The zoo sets a new free-day schedule every year, typically announced in December — confirm current dates on brookfieldzoo.org."],
+    calendar: { start: "2027-01-04", end: "2027-02-28", displayMode: "range", confidence: "estimated" },
   },
 
   // ---------- Spring ----------
@@ -101,6 +125,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     lastVerified: "2026-11-01",
     blurb:
       "Free, with a timed entry ticket — a warm, blooming stop as winter breaks, popular enough that reserving ahead is worth it.",
+    calendar: { start: "2027-03-15", end: "2027-05-02", displayMode: "range", confidence: "estimated" },
   },
   {
     slug: "memorial-day-parades-chicagoland",
@@ -114,6 +139,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "Free parades and wreath-laying ceremonies run every Memorial Day across dozens of Chicagoland suburbs. Arlington Heights' is one of the largest and longest-running (105 years and counting) — step-off is late morning, with a ceremony at Memorial Park right after.",
     verifyNotes: ["Each town sets its own route and time every year — check that suburb's own village or park district site, not just this page, before you go."],
+    calendar: { start: "2027-05-31", end: "2027-05-31", displayMode: "marker", confidence: "confirmed" },
   },
 
   // ---------- Summer ----------
@@ -129,6 +155,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "Free tribute-band concerts on the great lawn at Parkway Bank Park, with food and drink tents on site (outside food and coolers aren't allowed). Parking is free with validation from any park venue.",
     verifyNotes: ["Exact weekly lineup and any schedule changes are posted at ParkwayBankPark.com each season."],
+    calendar: { start: "2027-05-27", end: "2027-09-02", weekdays: [4], displayMode: "weekly", confidence: "estimated" },
   },
   {
     slug: "wilmette-sounds-of-summer",
@@ -141,6 +168,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     lastVerified: "2026-12-12",
     blurb:
       "Wilmette Park District's free outdoor concert series, spread across several neighborhood parks over the summer. Free concert parking is available at the Gillson Beach lot.",
+    calendar: { start: "2027-06-01", end: "2027-09-30", displayMode: "marker", confidence: "estimated" },
   },
   {
     slug: "lisle-community-band-concerts",
@@ -153,6 +181,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     lastVerified: "2026-12-12",
     blurb:
       "A free, old-fashioned community band concert series put on by the Lisle Park District — bring a lawn chair and settle in for the evening.",
+    calendar: { start: "2027-06-24", end: "2027-07-15", weekdays: [4], displayMode: "weekly", confidence: "estimated" },
   },
   {
     slug: "suburban-fourth-of-july-fireworks",
@@ -166,6 +195,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "Free fireworks displays run in dozens of Chicagoland suburbs around the Fourth of July every year — most pair with a free community festival or concert beforehand. Evanston has run a free family event with fireworks a day early.",
     verifyNotes: ["This is a roundup, not one organizer's own page — confirm your specific town's date, time, and viewing spot on its own village or park district site."],
+    calendar: { start: "2027-07-04", end: "2027-07-04", displayMode: "marker", confidence: "confirmed" },
   },
 
   // ---------- Fall ----------
@@ -181,6 +211,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "A long-running community festival with free admission, free parking, and free concerts every day. Carnival rides charge their own fee, but everything else is free to walk through and enjoy.",
     verifyNotes: ["Confirm the current year's exact dates and the festival's current official site before you go."],
+    calendar: { start: "2027-09-11", end: "2027-09-12", displayMode: "marker", confidence: "estimated" },
   },
   {
     slug: "st-charles-scarecrow-festival",
@@ -194,6 +225,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "Free to attend — over 100 scarecrows on display downtown, plus a make-your-own scarecrow activity and pumpkin decorating. One of the Fox Valley's best-known fall traditions.",
     verifyNotes: ["Exact dates move every year — check stcharlesil.gov for the current year's weekend before planning around it."],
+    calendar: { start: "2027-10-09", end: "2027-10-10", displayMode: "marker", confidence: "estimated" },
   },
   {
     slug: "barrington-scarecrow-festival",
@@ -207,6 +239,7 @@ export const FREE_EVENTS: FreeEvent[] = [
     blurb:
       "A free, family-friendly fall afternoon — pumpkins, scarecrow-decorating supplies, and cookies are all provided at no cost, plus pony rides and face painting. Bring old clothes for the scarecrow-stuffing.",
     verifyNotes: ["Confirm the current year's date on barrington-il.gov — this one isn't always announced far in advance."],
+    calendar: { start: "2027-10-09", end: "2027-10-09", displayMode: "marker", confidence: "estimated" },
   },
 ];
 

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FREE_EVENTS, SEASON_ORDER, eventsBySeason, type EventSeason } from "@/lib/freeEvents";
+import { FREE_EVENTS, SEASON_ORDER, eventsBySeason } from "@/lib/freeEvents";
+import { SEASON_STYLE } from "@/lib/seasonStyle";
 import { breadcrumbSchema, itemListSchema, type FaqItem } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CostBadge from "@/components/CostBadge";
+import MonthCalendarGrid from "@/components/MonthCalendarGrid";
 import PageFaq from "@/components/PageFaq";
 import ShareBar from "@/components/ShareBar";
 
@@ -25,15 +27,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Seasonal color-coding reuses the site's existing category palette
-// (lib/categoryStyles.ts) instead of inventing new colors, so this page
-// stays visually consistent with the rest of the site.
-const SEASON_STYLE: Record<EventSeason, { icon: string; tint: string; ink: string; border: string }> = {
-  Winter: { icon: "❄️", tint: "bg-flag-blue-tint", ink: "text-flag-blue-ink", border: "border-flag-blue-ink" },
-  Spring: { icon: "🌷", tint: "bg-cat-green-tint", ink: "text-cat-green-ink", border: "border-cat-green-ink" },
-  Summer: { icon: "☀️", tint: "bg-cat-amber-tint", ink: "text-cat-amber-ink", border: "border-cat-amber-ink" },
-  Fall: { icon: "🍁", tint: "bg-cat-orange-tint", ink: "text-cat-orange-ink", border: "border-cat-orange-ink" },
-};
+// Calendar window: the next 12 months starting this month, so the grid
+// always shows "what's coming up from today" rather than a fixed Jan-Dec.
+const CALENDAR_START_YEAR = 2026;
+const CALENDAR_START_MONTH0 = 11; // December (0-indexed)
+const CALENDAR_MONTH_COUNT = 12;
 
 const FAQS: FaqItem[] = [
   {
@@ -107,9 +105,49 @@ export default function FreeEventsCalendarPage() {
 
       <ShareBar url={`${SITE_URL}/guides/free-events-calendar-chicagoland`} title={TITLE} />
 
+      <section className="mt-12">
+        <h2 className="text-2xl font-extrabold tracking-tight text-ink">This year, month by month</h2>
+        <p className="mt-2 text-lg leading-relaxed text-ink-muted">
+          Tap a colored event on any day to jump to its details below. A dashed border and a{" "}
+          <strong>~</strong> mean the date is our best estimate from past years, not an official
+          announcement — a solid border means the organizer has confirmed this exact date.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-4 text-base text-ink">
+          <span className="flex items-center gap-2">
+            <span className="h-4 w-4 rounded border-2 border-flag-blue-ink bg-flag-blue-tint" aria-hidden="true" />
+            Confirmed date
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="h-4 w-4 rounded border-2 border-dashed border-flag-blue-ink bg-flag-blue-tint" aria-hidden="true" />
+            ~ Estimated — verify
+          </span>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-6">
+          {Array.from({ length: CALENDAR_MONTH_COUNT }, (_, i) => {
+            const absoluteMonth = CALENDAR_START_MONTH0 + i;
+            const year = CALENDAR_START_YEAR + Math.floor(absoluteMonth / 12);
+            const monthIndex0 = absoluteMonth % 12;
+            return (
+              <MonthCalendarGrid
+                key={`${year}-${monthIndex0}`}
+                year={year}
+                monthIndex0={monthIndex0}
+                events={FREE_EVENTS}
+                isCurrentMonth={i === 0}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <h2 className="mt-16 text-2xl font-extrabold tracking-tight text-ink">
+        Full details and sources, by season
+      </h2>
+
       {/* Big, finger-friendly season jump-nav — the whole point of grouping by
           season is so a reader can skip straight to the one they care about. */}
-      <nav aria-label="Jump to a season" className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 print:hidden">
+      <nav aria-label="Jump to a season" className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 print:hidden">
         {SEASON_ORDER.map((season) => {
           const style = SEASON_STYLE[season];
           const count = eventsBySeason(season).length;

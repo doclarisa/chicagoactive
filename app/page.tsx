@@ -71,37 +71,47 @@ export default async function Home() {
         </p>
       </div>
 
-      {/* Seasonal, time-sensitive callout -- the holiday-events post runs
-          through early January 2027. Remove or swap this section once the
-          season ends rather than leaving a stale date-bound link on the
-          homepage. */}
-      <section className="mt-12 text-center">
-        <Link
-          href="/blog/winter-holiday-events-seniors-chicagoland-2026"
-          className="mx-auto flex max-w-xl flex-col gap-1 rounded-card bg-flag-blue-tint p-5 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
-        >
-          <span className="text-base font-semibold text-flag-blue-ink">🎄 Holiday season is here</span>
-          <span className="text-lg font-bold text-ink">
-            Holiday lights, markets &amp; flower shows for seniors (2026) →
-          </span>
-          <span className="text-base text-ink-muted">
-            Real dates, prices, and senior-friendly tips through early January
-          </span>
-        </Link>
-      </section>
-
-      <section className="mt-16 text-center">
-        <h2 className="text-2xl font-extrabold tracking-tight text-ink">Free events all year round</h2>
-        <p className="mx-auto mt-3 max-w-xl text-lg text-ink-muted">
-          Holiday markets, free summer concert series, parades, and fall festivals across Chicagoland
-          and its suburbs — a season-by-season calendar, all free to attend.
-        </p>
-        <Link
-          href="/guides/free-events-calendar-chicagoland"
-          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-flag-blue-ink px-6 text-base font-bold text-flag-blue-ink no-underline hover:bg-flag-blue-tint"
-        >
-          See the free events calendar →
-        </Link>
+      {/* "What's happening" — two big, equally-weighted colored cards. The
+          holiday one is seasonal (remove/swap once the season ends through
+          early January 2027); the calendar one is evergreen, so it's built
+          to stay. Kept co-equal and high on the page on purpose — a plain
+          text link here reads as buried. */}
+      <section className="mt-12">
+        <h2 className="text-center text-2xl font-extrabold tracking-tight text-ink">
+          What&apos;s happening
+        </h2>
+        <div className="mx-auto mt-6 grid max-w-3xl gap-5 sm:grid-cols-2">
+          <Link
+            href="/blog/winter-holiday-events-seniors-chicagoland-2026"
+            className="flex flex-col gap-1 rounded-card bg-flag-blue-tint p-6 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
+          >
+            <span className="text-3xl" aria-hidden="true">
+              🎄
+            </span>
+            <span className="mt-2 text-xl font-extrabold text-ink">
+              Holiday season is here →
+            </span>
+            <span className="mt-1 text-base text-ink-muted">
+              Lights, markets &amp; flower shows for seniors — real dates and prices through early
+              January
+            </span>
+          </Link>
+          <Link
+            href="/guides/free-events-calendar-chicagoland"
+            className="flex flex-col gap-1 rounded-card bg-cat-green-tint p-6 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
+          >
+            <span className="text-3xl" aria-hidden="true">
+              📅
+            </span>
+            <span className="mt-2 text-xl font-extrabold text-ink">
+              The free events calendar →
+            </span>
+            <span className="mt-1 text-base text-ink-muted">
+              A month-by-month calendar of free markets, concerts, parades &amp; festivals all year
+              round
+            </span>
+          </Link>
+        </div>
       </section>
 
       <section className="mt-16">
