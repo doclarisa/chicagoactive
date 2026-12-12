@@ -90,6 +90,20 @@ export default async function Home() {
         </Link>
       </section>
 
+      <section className="mt-16 text-center">
+        <h2 className="text-2xl font-extrabold tracking-tight text-ink">Free events all year round</h2>
+        <p className="mx-auto mt-3 max-w-xl text-lg text-ink-muted">
+          Holiday markets, free summer concert series, parades, and fall festivals across Chicagoland
+          and its suburbs — a season-by-season calendar, all free to attend.
+        </p>
+        <Link
+          href="/guides/free-events-calendar-chicagoland"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-flag-blue-ink px-6 text-base font-bold text-flag-blue-ink no-underline hover:bg-flag-blue-tint"
+        >
+          See the free events calendar →
+        </Link>
+      </section>
+
       <section className="mt-16">
         <h2 className="text-center text-2xl font-extrabold tracking-tight text-ink">
           Browse by category

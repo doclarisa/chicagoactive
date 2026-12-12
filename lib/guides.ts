@@ -20,6 +20,7 @@ export type Guide = {
 export const INDEXED_GUIDE_SLUGS = new Set([
   "day-trips-from-chicago",
   "senior-bus-trips-from-chicago",
+  "free-events-calendar-chicagoland",
   "medicare-fitness-gyms",
   "pickleball-facilities",
 ]);
@@ -57,6 +58,19 @@ export const GUIDES: Guide[] = [
       "A chartered motorcoach, a group of regulars, and someone else doing the driving -- the classic senior bus trip. This guide covers how these trip programs actually work, real cost examples, and where to find one near you.",
     offers: [],
     exitRampPrompt: "Want someone else to do the driving?",
+  },
+  {
+    // Rendered by a dedicated static route (app/guides/free-events-calendar-chicagoland/page.tsx),
+    // not the generic [slug] template -- this entry exists only so the sitemap
+    // and /guides index page pick it up. dek/intro/offers below are unused
+    // dead fallback data; the real content lives in the dedicated page.
+    slug: "free-events-calendar-chicagoland",
+    title: "Free Events Calendar for Seniors in Chicagoland",
+    dek: "Real, year-round free events across Chicagoland and its suburbs -- holiday markets, free concert series, parades, and fall festivals -- grouped by season.",
+    intro:
+      "Rosemont's free Thursday-night concerts, St. Charles' downtown full of scarecrows, and Chicago's own Christkindlmarket -- a season-by-season calendar of real, free annual events across the region, weighted toward the suburbs.",
+    offers: [],
+    exitRampPrompt: "Looking for something free happening soon?",
   },
   {
     // Rendered by a dedicated static route (app/guides/online-learning-after-60/page.tsx),

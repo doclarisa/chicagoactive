@@ -1,0 +1,217 @@
+// Free Events Calendar — real, sourced annual events across Chicagoland,
+// grouped by season rather than bound to one calendar year. Exact dates
+// shift every year (and several organizers hadn't announced next year's
+// dates as of when this was written), so `typicalTiming` is deliberately a
+// pattern ("Thursdays, late May through early September") rather than an
+// invented exact date. Every entry traces to sourceUrl; where admission or
+// scheduling details were genuinely unconfirmed, that's flagged in
+// verifyNotes instead of guessed. Suburb-weighted on purpose — winter is
+// already covered by two Chicago-heavy blog posts, so this file leans
+// toward the suburbs for the other three seasons.
+
+export type EventSeason = "Winter" | "Spring" | "Summer" | "Fall";
+
+export type FreeEvent = {
+  slug: string;
+  name: string;
+  season: EventSeason;
+  typicalTiming: string;
+  location: string;
+  county: string;
+  sourceUrl: string;
+  lastVerified: string; // YYYY-MM-DD
+  blurb: string;
+  verifyNotes?: string[];
+};
+
+export const FREE_EVENTS: FreeEvent[] = [
+  // ---------- Winter ----------
+  {
+    slug: "christkindlmarket",
+    name: "Christkindlmarket",
+    season: "Winter",
+    typicalTiming: "Late November through Christmas Eve (Aurora and Wrigleyville run into early January)",
+    location: "Daley Plaza (Chicago), Wrigleyville (Chicago), and RiverEdge Park (Aurora)",
+    county: "Cook / Kane",
+    sourceUrl: "https://christkindlmarket.com/",
+    lastVerified: "2026-11-01",
+    blurb:
+      "A German-style holiday market with free admission at all three locations — wooden stalls, mulled wine, and ornaments. The Aurora location is the one actually in the suburbs, with 60+ vendors and easier parking than the Loop.",
+    verifyNotes: ["Bring cash — many vendors don't take cards. Confirm each year's exact open/close dates on christkindlmarket.com."],
+  },
+  {
+    slug: "zoolights-lincoln-park-zoo",
+    name: "ZooLights at Lincoln Park Zoo",
+    season: "Winter",
+    typicalTiming: "Nightly from late November into early January; free on most Mondays with registration",
+    location: "Lincoln Park Zoo, Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.lpzoo.org/zoolights/",
+    lastVerified: "2026-11-01",
+    blurb:
+      "Millions of lights across the zoo grounds. Most nights charge admission, but Mondays are free with advance registration (a couple of holiday Mondays are excluded) — the single best-value night to go.",
+    verifyNotes: ["Monday exclusions change year to year — check lpzoo.org before counting on a specific Monday."],
+  },
+  {
+    slug: "garfield-park-conservatory-winter-show",
+    name: "Garfield Park Conservatory Winter Flower Show",
+    season: "Winter",
+    typicalTiming: "Late November through early January",
+    location: "Garfield Park Conservatory, Chicago",
+    county: "Cook",
+    sourceUrl: "https://garfieldconservatory.org/gardens/flower-shows/",
+    lastVerified: "2026-11-01",
+    blurb:
+      "A warm, indoor poinsettia-filled show included with general admission — free for Chicago residents with ID, $5 for seniors 65+ from outside the city. Closed Mondays and Tuesdays; reservations recommended.",
+  },
+  {
+    slug: "lincoln-park-conservatory-winter-show",
+    name: "Lincoln Park Conservatory Winter Flower Show",
+    season: "Winter",
+    typicalTiming: "Late November through early January, Wednesday–Sunday",
+    location: "Lincoln Park Conservatory, Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.chicagoparkdistrict.com/conservatory-flower-shows",
+    lastVerified: "2026-11-01",
+    blurb: "Completely free, with spots reserved in advance — a warm, quiet greenhouse escape on a cold day.",
+  },
+  {
+    slug: "brookfield-zoo-free-winter-days",
+    name: "Brookfield Zoo Free Winter Days",
+    season: "Winter",
+    typicalTiming: "Every day, January through February (except MLK Day and Presidents' Day)",
+    location: "Brookfield Zoo Chicago, Brookfield",
+    county: "Cook",
+    sourceUrl: "https://www.brookfieldzoo.org/discounts-and-free-days",
+    lastVerified: "2026-11-01",
+    blurb:
+      "Free general admission every day for two full months — the zoo's own quiet season, with cold-weather animals at their most active. Parking still costs money even on free days.",
+    verifyNotes: ["The zoo sets a new free-day schedule every year, typically announced in December — confirm current dates on brookfieldzoo.org."],
+  },
+
+  // ---------- Spring ----------
+  {
+    slug: "lincoln-park-conservatory-spring-show",
+    name: "Lincoln Park Conservatory Spring Flower Show",
+    season: "Spring",
+    typicalTiming: "Mid-March through early May",
+    location: "Lincoln Park Conservatory, Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.chicagoparkdistrict.com/conservatory-flower-shows",
+    lastVerified: "2026-11-01",
+    blurb:
+      "Free, with a timed entry ticket — a warm, blooming stop as winter breaks, popular enough that reserving ahead is worth it.",
+  },
+  {
+    slug: "memorial-day-parades-chicagoland",
+    name: "Memorial Day Parades & Ceremonies",
+    season: "Spring",
+    typicalTiming: "Memorial Day (last Monday of May)",
+    location: "Many suburbs, including Arlington Heights, Elmhurst, Itasca, Libertyville, and Mount Prospect",
+    county: "Various",
+    sourceUrl: "https://www.ahpd.org/event/memorial-day-parade-ceremony/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free parades and wreath-laying ceremonies run every Memorial Day across dozens of Chicagoland suburbs. Arlington Heights' is one of the largest and longest-running (105 years and counting) — step-off is late morning, with a ceremony at Memorial Park right after.",
+    verifyNotes: ["Each town sets its own route and time every year — check that suburb's own village or park district site, not just this page, before you go."],
+  },
+
+  // ---------- Summer ----------
+  {
+    slug: "rosemont-rockin-in-the-park",
+    name: "Rockin' in the Park",
+    season: "Summer",
+    typicalTiming: "Thursdays and select Fridays, late May through early September, 7–10 p.m.",
+    location: "Parkway Bank Park, Rosemont",
+    county: "Cook",
+    sourceUrl: "https://www.rosemont.com/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free tribute-band concerts on the great lawn at Parkway Bank Park, with food and drink tents on site (outside food and coolers aren't allowed). Parking is free with validation from any park venue.",
+    verifyNotes: ["Exact weekly lineup and any schedule changes are posted at ParkwayBankPark.com each season."],
+  },
+  {
+    slug: "wilmette-sounds-of-summer",
+    name: "Sounds of Summer",
+    season: "Summer",
+    typicalTiming: "June through September, various evenings",
+    location: "Several parks around Wilmette (Wallace Bowl, Village Green, Mallinckrodt Park)",
+    county: "Cook",
+    sourceUrl: "https://wilmettepark.org/wilmettes-sounds-of-summer/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Wilmette Park District's free outdoor concert series, spread across several neighborhood parks over the summer. Free concert parking is available at the Gillson Beach lot.",
+  },
+  {
+    slug: "lisle-community-band-concerts",
+    name: "Lisle Community Band — Concerts in Community Park",
+    season: "Summer",
+    typicalTiming: "Thursday evenings, late June through mid-July, 7:30 p.m.",
+    location: "Community Park, Lisle",
+    county: "DuPage",
+    sourceUrl: "https://www.lisleparkdistrict.org/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "A free, old-fashioned community band concert series put on by the Lisle Park District — bring a lawn chair and settle in for the evening.",
+  },
+  {
+    slug: "suburban-fourth-of-july-fireworks",
+    name: "Fourth of July Fireworks",
+    season: "Summer",
+    typicalTiming: "Around July 4th each year (some towns celebrate a day early)",
+    location: "Dozens of suburbs, including Rolling Meadows, Yorkville, Bartlett, Vernon Hills, and Evanston",
+    county: "Various",
+    sourceUrl: "https://www.nbcchicago.com/news/local/a-full-list-of-2026-fourth-of-july-fireworks-across-chicago-and-the-suburbs/3949622/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free fireworks displays run in dozens of Chicagoland suburbs around the Fourth of July every year — most pair with a free community festival or concert beforehand. Evanston has run a free family event with fireworks a day early.",
+    verifyNotes: ["This is a roundup, not one organizer's own page — confirm your specific town's date, time, and viewing spot on its own village or park district site."],
+  },
+
+  // ---------- Fall ----------
+  {
+    slug: "des-plaines-fall-fest",
+    name: "Fall Fest",
+    season: "Fall",
+    typicalTiming: "A weekend in mid-September",
+    location: "Lake Park, Des Plaines",
+    county: "Cook",
+    sourceUrl: "https://www.desplaineshistory.org/programs/calendar",
+    lastVerified: "2026-12-12",
+    blurb:
+      "A long-running community festival with free admission, free parking, and free concerts every day. Carnival rides charge their own fee, but everything else is free to walk through and enjoy.",
+    verifyNotes: ["Confirm the current year's exact dates and the festival's current official site before you go."],
+  },
+  {
+    slug: "st-charles-scarecrow-festival",
+    name: "Scarecrow Festival (Scarecrow Weekend)",
+    season: "Fall",
+    typicalTiming: "A weekend in October, typically the second weekend",
+    location: "Downtown St. Charles",
+    county: "Kane",
+    sourceUrl: "https://www.stcharlesil.gov/News-Events/Scarecrow-Weekend",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free to attend — over 100 scarecrows on display downtown, plus a make-your-own scarecrow activity and pumpkin decorating. One of the Fox Valley's best-known fall traditions.",
+    verifyNotes: ["Exact dates move every year — check stcharlesil.gov for the current year's weekend before planning around it."],
+  },
+  {
+    slug: "barrington-scarecrow-festival",
+    name: "Scarecrow Festival",
+    season: "Fall",
+    typicalTiming: "A Saturday in October, typically 11 a.m.–2 p.m.",
+    location: "Memorial Park, Barrington",
+    county: "Cook",
+    sourceUrl: "https://www.barrington-il.gov/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "A free, family-friendly fall afternoon — pumpkins, scarecrow-decorating supplies, and cookies are all provided at no cost, plus pony rides and face painting. Bring old clothes for the scarecrow-stuffing.",
+    verifyNotes: ["Confirm the current year's date on barrington-il.gov — this one isn't always announced far in advance."],
+  },
+];
+
+export function eventsBySeason(season: EventSeason): FreeEvent[] {
+  return FREE_EVENTS.filter((e) => e.season === season);
+}
+
+export const SEASON_ORDER: EventSeason[] = ["Winter", "Spring", "Summer", "Fall"];
