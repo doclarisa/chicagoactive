@@ -171,6 +171,38 @@ export const FREE_EVENTS: FreeEvent[] = [
     calendar: { start: "2027-06-01", end: "2027-09-30", displayMode: "marker", confidence: "estimated" },
   },
   {
+    slug: "downers-grove-summer-concert-series",
+    name: "Summer Concert Series at Fishel Park",
+    season: "Summer",
+    typicalTiming: "Tuesday evenings, early June through mid-August, music 7–8:30 p.m.",
+    location: "Veterans Memorial Pavilion, Fishel Park, 1036 Grove St., Downers Grove",
+    county: "DuPage",
+    sourceUrl: "https://www.dgparks.org/summer-concert-series",
+    lastVerified: "2026-12-12",
+    blurb:
+      "The Downers Grove Park District's free Tuesday-night concert series — bring a chair and settle in on the lawn. Food and drink tents are on site, including $7 adult-beverage tickets, but the music itself is free.",
+    verifyNotes: [
+      "Some Tuesdays get rained out and aren't rescheduled — check the rainout line or the Park District's Facebook page before you head out.",
+    ],
+    calendar: { start: "2027-06-08", end: "2027-08-10", weekdays: [2], displayMode: "weekly", confidence: "estimated" },
+  },
+  {
+    slug: "oak-park-library-book-fair",
+    name: "Friends Book Fair at Oak Park Public Library",
+    season: "Summer",
+    typicalTiming: "A weekend in mid-July",
+    location: "Oak Park Public Library (Main Library), 834 Lake St., Oak Park",
+    county: "Cook",
+    sourceUrl: "https://oppl.org/fair",
+    lastVerified: "2026-12-12",
+    blurb:
+      "A used-book sale that's run for over 50 years (the 2026 edition was the 54th) inside the library itself — free to walk in and browse, with books individually priced and a $10-a-bag deal on the last afternoon. Proceeds fund the library's own free programs, including its Folk Music Series.",
+    verifyNotes: [
+      "The library's own fair page doesn't use the words \"free admission\" — browsing a public library event has no entry fee, but individual books and the bag deal are priced. Confirm current dates and hours on oppl.org/fair.",
+    ],
+    calendar: { start: "2027-07-09", end: "2027-07-11", displayMode: "range", confidence: "estimated" },
+  },
+  {
     slug: "lisle-community-band-concerts",
     name: "Lisle Community Band — Concerts in Community Park",
     season: "Summer",
