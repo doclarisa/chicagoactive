@@ -5,11 +5,12 @@ import { FREE_EVENTS, SEASON_ORDER, eventsBySeason, type FreeEvent } from "@/lib
 import { SEASON_STYLE } from "@/lib/seasonStyle";
 import {
   addDays,
-  buildAgenda,
+  buildAgendaDays,
   chicagoTodayIso,
-  formatDay,
+  endOfMonth,
   formatShort,
   ongoingEvents,
+  placeName,
   weekdayList,
   weeklyEvents,
 } from "@/lib/eventAgenda";
@@ -17,6 +18,7 @@ import { breadcrumbSchema, itemListSchema, type FaqItem } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CostBadge from "@/components/CostBadge";
+import FreeEventsPlanner from "@/components/FreeEventsPlanner";
 import PageFaq from "@/components/PageFaq";
 import ShareBar from "@/components/ShareBar";
 
@@ -57,10 +59,10 @@ const FAQS: FaqItem[] = [
   {
     question: "Do I need to book a free ticket ahead of time?",
     answer:
-      "Often, yes. Events marked \"Book ahead\" ask you to reserve a free ticket online or by phone, and popular days (Shedd, Art Institute) can fill up. Shedd charges a $5 fee to book online, but booking by phone at 312-939-2438 is free.",
+      'Often, yes. Events marked "Book ahead" ask you to reserve a free ticket online or by phone, and popular days (Shedd, Art Institute) can fill up. Shedd charges a $5 fee to book online, but booking by phone at 312-939-2438 is free.',
   },
   {
-    question: "What does \"Dates not confirmed\" mean?",
+    question: 'What does "Dates not confirmed" mean?',
     answer:
       "It means the organizer hasn't published this year's dates yet, so we show when it happened last year as a best guess. Check the organizer's site before you go — those dates can move.",
   },
@@ -71,10 +73,15 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-/** Where to go, without repeating the event's own name ("Field Museum — …" → its street address). */
-function placeName(e: FreeEvent): string {
-  const [first, ...rest] = e.location.split(",").map((p) => p.trim());
-  return e.name.startsWith(first) && rest.length > 0 ? rest.join(", ") : first;
+function EmojiTile({ emoji }: { emoji?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-flag-blue-tint text-2xl"
+    >
+      {emoji ?? "🎈"}
+    </span>
+  );
 }
 
 function Tag({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "warn" }) {
@@ -82,7 +89,9 @@ function Tag({ children, tone = "plain" }: { children: ReactNode; tone?: "plain"
     tone === "warn"
       ? "border-2 border-dashed border-cat-orange-ink bg-cat-orange-tint text-cat-orange-ink"
       : "bg-flag-blue-tint text-flag-blue-ink";
-  return <span className={`inline-flex items-center rounded-pill px-3 py-0.5 text-sm font-semibold ${cls}`}>{children}</span>;
+  return (
+    <span className={`inline-flex items-center rounded-pill px-3 py-0.5 text-sm font-semibold ${cls}`}>{children}</span>
+  );
 }
 
 function EventTags({ e }: { e: FreeEvent }) {
@@ -101,16 +110,23 @@ export default function FreeEventsCalendarPage() {
   const monthEnd = addDays(today, 30);
   const ongoing = ongoingEvents(FREE_EVENTS, today, monthEnd);
   const weekly = weeklyEvents(FREE_EVENTS, today, monthEnd);
-  const agenda = buildAgenda(FREE_EVENTS, today, AGENDA_DAYS);
-  const agendaEnd = addDays(today, AGENDA_DAYS - 1);
-  const lastChecked = FREE_EVENTS.map((e) => e.lastVerified).sort().at(-1)!;
-  const venueCount = new Set(
-    [...ongoing, ...weekly, ...agenda.flatMap((w) => w.days.flatMap((d) => d.events))].map((e) => e.slug),
-  ).size;
+  const agendaEnd = endOfMonth(addDays(today, AGENDA_DAYS - 1));
+  const days = buildAgendaDays(FREE_EVENTS, today, agendaEnd);
+  const lastChecked = FREE_EVENTS.map((e) => e.lastVerified)
+    .sort()
+    .at(-1)!;
+  const venueCount = new Set([
+    ...ongoing.map((e) => e.slug),
+    ...weekly.map((e) => e.slug),
+    ...days.flatMap((d) => d.items.map((i) => i.slug)),
+  ]).size;
 
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Free Events Calendar", path: "/guides/free-events-calendar-chicagoland" },
+    {
+      name: "Free Events Calendar",
+      path: "/guides/free-events-calendar-chicagoland",
+    },
   ];
 
   return (
@@ -118,14 +134,21 @@ export default function FreeEventsCalendarPage() {
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema(crumbs)),
+        }}
       />
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            itemListSchema(FREE_EVENTS.map((e) => ({ name: e.name, path: `/guides/free-events-calendar-chicagoland#${e.slug}` }))),
+            itemListSchema(
+              FREE_EVENTS.map((e) => ({
+                name: e.name,
+                path: `/guides/free-events-calendar-chicagoland#${e.slug}`,
+              })),
+            ),
           ),
         }}
       />
@@ -133,14 +156,12 @@ export default function FreeEventsCalendarPage() {
         <Breadcrumbs crumbs={crumbs} />
       </div>
 
-      <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
-        {TITLE}
-      </h1>
+      <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">{TITLE}</h1>
 
       <p className="mt-5 text-xl leading-relaxed text-ink">
-        Free museum days, holiday markets and concerts across Chicago and the suburbs — {venueCount} places
-        with free days in the next ten weeks, listed week by week with hours, who gets in free, and whether
-        you need to book.
+        Free museum days, holiday markets and concerts across Chicago and the suburbs — {venueCount} places with free
+        days between now and {formatShort(agendaEnd)}, listed week by week with hours, who gets in free, and whether you
+        need to book.
       </p>
       <p className="mt-3 text-base text-ink-muted">
         Dates last checked {formatShort(lastChecked)}, {lastChecked.slice(0, 4)}. Every date comes from the
@@ -157,16 +178,19 @@ export default function FreeEventsCalendarPage() {
           <p className="mt-1 text-lg text-ink-muted">Long-running events — go on any day they&apos;re open.</p>
           <ul className="mt-4 flex flex-col gap-3">
             {ongoing.map((e) => (
-              <li key={e.slug} className="rounded-card bg-card p-4 shadow-sm ring-1 ring-black/5">
-                <a href={`#${e.slug}`} className="text-lg font-bold text-ink underline-offset-4 hover:underline">
-                  {e.name}
-                </a>
-                <p className="mt-1 text-base text-ink-muted">
-                  {e.calendar!.start <= today ? "Now" : formatShort(e.calendar!.start)} – {formatShort(e.calendar!.end)} ·{" "}
-                  {placeName(e)}
-                </p>
-                <div className="mt-2">
-                  <EventTags e={e} />
+              <li key={e.slug} className="flex gap-3 rounded-card bg-card p-4 shadow-sm ring-1 ring-black/5">
+                <EmojiTile emoji={e.emoji} />
+                <div>
+                  <a href={`#${e.slug}`} className="text-lg font-bold text-ink underline-offset-4 hover:underline">
+                    {e.name}
+                  </a>
+                  <p className="mt-1 text-base text-ink-muted">
+                    {e.calendar!.start <= today ? "Now" : formatShort(e.calendar!.start)} –{" "}
+                    {formatShort(e.calendar!.end)} · {placeName(e)}
+                  </p>
+                  <div className="mt-2">
+                    <EventTags e={e} />
+                  </div>
                 </div>
               </li>
             ))}
@@ -181,20 +205,26 @@ export default function FreeEventsCalendarPage() {
           </h2>
           <ul className="mt-4 flex flex-col gap-3">
             {weekly.map((e) => (
-              <li key={e.slug} className="rounded-card bg-card p-4 shadow-sm ring-1 ring-black/5">
-                <p className="text-base font-bold uppercase tracking-wide text-flag-blue-ink">
-                  {weekdayList(e.calendar!.weekdays)}
-                  {e.hours ? ` · ${e.hours}` : ""}
-                </p>
-                <a href={`#${e.slug}`} className="mt-1 block text-lg font-bold text-ink underline-offset-4 hover:underline">
-                  {e.name}
-                </a>
-                <p className="mt-1 text-base text-ink-muted">
-                  {placeName(e)}
-                  {e.calendar!.start > today ? ` · starts ${formatShort(e.calendar!.start)}` : ""}
-                </p>
-                <div className="mt-2">
-                  <EventTags e={e} />
+              <li key={e.slug} className="flex gap-3 rounded-card bg-card p-4 shadow-sm ring-1 ring-black/5">
+                <EmojiTile emoji={e.emoji} />
+                <div>
+                  <p className="text-base font-bold uppercase tracking-wide text-flag-blue-ink">
+                    {weekdayList(e.calendar!.weekdays)}
+                    {e.hours ? ` · ${e.hours}` : ""}
+                  </p>
+                  <a
+                    href={`#${e.slug}`}
+                    className="mt-1 block text-lg font-bold text-ink underline-offset-4 hover:underline"
+                  >
+                    {e.name}
+                  </a>
+                  <p className="mt-1 text-base text-ink-muted">
+                    {placeName(e)}
+                    {e.calendar!.start > today ? ` · starts ${formatShort(e.calendar!.start)}` : ""}
+                  </p>
+                  <div className="mt-2">
+                    <EventTags e={e} />
+                  </div>
                 </div>
               </li>
             ))}
@@ -202,51 +232,11 @@ export default function FreeEventsCalendarPage() {
         </section>
       )}
 
-      <section className="mt-12" aria-labelledby="agenda-heading">
-        <h2 id="agenda-heading" className="text-2xl font-extrabold tracking-tight text-ink">
-          Week by week: {formatShort(today)} – {formatShort(agendaEnd)}
-        </h2>
-        {agenda.length === 0 ? (
-          <p className="mt-3 text-lg text-ink-muted">
-            No dated free events in this stretch yet — see &ldquo;Going on now&rdquo; and &ldquo;Every week&rdquo; above.
-          </p>
-        ) : (
-          <div className="mt-4 flex flex-col gap-8">
-            {agenda.map((week) => (
-              <div key={week.label}>
-                <h3 className="border-b-2 border-flag-blue-tint-2 pb-1 text-xl font-extrabold text-ink">{week.label}</h3>
-                <ul className="mt-3 flex flex-col gap-4">
-                  {week.days.map((day) => (
-                    <li key={day.date} className="break-inside-avoid sm:flex sm:gap-4">
-                      <p className="w-32 shrink-0 text-lg font-extrabold text-flag-blue-ink">{formatDay(day.date)}</p>
-                      <ul className="mt-1 flex flex-1 flex-col gap-3 sm:mt-0">
-                        {day.events.map((e) => (
-                          <li key={e.slug} className="border-l-4 border-flag-blue-tint-2 pl-4">
-                            <a href={`#${e.slug}`} className="text-lg font-bold text-ink underline-offset-4 hover:underline">
-                              {e.name}
-                            </a>
-                            <p className="mt-1 text-base text-ink-muted">
-                              {(e.dateNotes?.[day.date] ?? e.hours) ? `${e.dateNotes?.[day.date] ?? e.hours} · ` : ""}
-                              {placeName(e)}
-                            </p>
-                            <div className="mt-2">
-                              <EventTags e={e} />
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        )}
-        <p className="mt-8 hidden text-sm text-ink-muted print:block">
-          Printed from chicagoactiveseniors.com/guides/free-events-calendar-chicagoland — check the organizer&apos;s
-          site before you go; dates can change.
-        </p>
-      </section>
+      <FreeEventsPlanner days={days} today={today} />
+      <p className="mt-8 hidden text-sm text-ink-muted print:block">
+        Printed from chicagoactiveseniors.com/guides/free-events-calendar-chicagoland — check the organizer&apos;s site
+        before you go; dates can change.
+      </p>
 
       <div className="print:hidden">
         <h2 className="mt-16 text-2xl font-extrabold tracking-tight text-ink">Details and sources for every event</h2>
@@ -294,7 +284,10 @@ export default function FreeEventsCalendarPage() {
                     id={event.slug}
                     className={`scroll-mt-6 rounded-card border-l-8 ${style.border} bg-card p-6 shadow-sm ring-1 ring-black/5`}
                   >
-                    <h3 className="text-2xl font-extrabold tracking-tight text-ink">{event.name}</h3>
+                    <h3 className="text-2xl font-extrabold tracking-tight text-ink">
+                      {event.emoji && <span aria-hidden="true">{event.emoji} </span>}
+                      {event.name}
+                    </h3>
                     <div className="mt-3">
                       <EventTags e={event} />
                     </div>
@@ -349,8 +342,8 @@ export default function FreeEventsCalendarPage() {
         <PageFaq items={FAQS} />
 
         <p className="mt-14 border-t border-flag-blue-tint-2 pt-6 text-base text-ink-muted">
-          Dates, hours and admission change — always confirm with the organizer before you go. Know a free
-          event we&apos;re missing? That&apos;s exactly what this page should grow to include.
+          Dates, hours and admission change — always confirm with the organizer before you go. Know a free event
+          we&apos;re missing? That&apos;s exactly what this page should grow to include.
         </p>
 
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">

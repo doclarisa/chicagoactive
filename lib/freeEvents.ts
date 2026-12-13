@@ -43,6 +43,10 @@ export type FreeEvent = {
     dates?: string[];
     confidence: "confirmed" | "estimated";
   };
+  /** Small picture shown next to the event name in the calendar and lists. */
+  emoji?: string;
+  /** Where it is, for the "In the suburbs" filter. */
+  area?: "Chicago" | "Suburbs" | "Chicago & suburbs";
   /** Short hours line for the agenda, e.g. "9 a.m.–5 p.m." — only when the source states it. */
   hours?: string;
   /** Who gets in free, when it isn't everyone (e.g. "Illinois residents"). */
@@ -74,6 +78,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   // ---------- Winter ----------
   {
     slug: "christkindlmarket",
+    emoji: "🎄",
+    area: "Chicago & suburbs",
     name: "Christkindlmarket",
     season: "Winter",
     typicalTiming: "Late November through Christmas Eve (Aurora and Wrigleyville run into early January)",
@@ -88,6 +94,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "zoolights-lincoln-park-zoo",
+    emoji: "✨",
+    area: "Chicago",
     name: "ZooLights at Lincoln Park Zoo",
     season: "Winter",
     typicalTiming: "Nightly from late November into early January; free on most Mondays with registration",
@@ -102,6 +110,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "garfield-park-conservatory-winter-show",
+    emoji: "🌺",
+    area: "Chicago",
     name: "Garfield Park Conservatory Winter Flower Show — \"Oh Deer!\"",
     season: "Winter",
     typicalTiming: "Nov 25, 2026 – Jan 10, 2027, open Wednesday–Monday (closed Tuesdays)",
@@ -119,6 +129,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "lincoln-park-conservatory-winter-show",
+    emoji: "⛄",
+    area: "Chicago",
     name: "Lincoln Park Conservatory Winter Flower Show — \"Frosty and Bright\"",
     season: "Winter",
     typicalTiming: "Nov 25, 2026 – Jan 10, 2027, open Wednesday–Sunday",
@@ -136,6 +148,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "brookfield-zoo-free-winter-days",
+    emoji: "🦁",
+    area: "Suburbs",
     name: "Brookfield Zoo Free Winter Days",
     season: "Winter",
     typicalTiming: "Every day, January through February (except MLK Day and Presidents' Day)",
@@ -153,6 +167,8 @@ export const FREE_EVENTS: FreeEvent[] = [
 
   {
     slug: "rosemont-skating-in-the-park",
+    emoji: "⛸️",
+    area: "Suburbs",
     name: "Skating in the Park — Chicago Wolves Ice Rink",
     season: "Winter",
     typicalTiming: "Late November through January 31, 2027",
@@ -176,6 +192,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   // pages wouldn't load) — those carry a note saying so.
   {
     slug: "field-museum-free-wednesdays",
+    emoji: "🦖",
+    area: "Chicago",
     name: "Field Museum — Free Wednesdays",
     season: "Winter",
     typicalTiming: "Every Wednesday for Illinois residents (listed through April 28, 2027)",
@@ -193,6 +211,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "shedd-aquarium-illinois-free-days",
+    emoji: "🐠",
+    area: "Chicago",
     name: "Shedd Aquarium — Illinois Resident Free Days",
     season: "Winter",
     typicalTiming: "Select days in January and February, plus Tuesday free evenings",
@@ -224,6 +244,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "griffin-msi-illinois-free-days",
+    emoji: "🚂",
+    area: "Chicago",
     name: "Griffin Museum of Science and Industry — Free Days",
     season: "Winter",
     typicalTiming: "Most weekdays from mid-January through February",
@@ -243,6 +265,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "chicago-history-museum-free-days",
+    emoji: "🏛️",
+    area: "Chicago",
     name: "Chicago History Museum — Free Days",
     season: "Winter",
     typicalTiming: "Late January, and Tuesday–Friday most of February (including MLK Day and Presidents' Day)",
@@ -262,6 +286,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "adler-planetarium-illinois-free-days",
+    emoji: "🔭",
+    area: "Chicago",
     name: "Adler Planetarium — Illinois Resident Free Days",
     season: "Winter",
     typicalTiming: "A few select days each month",
@@ -278,6 +304,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "art-institute-free-hours",
+    emoji: "🎨",
+    area: "Chicago",
     name: "Art Institute of Chicago — Free Hours",
     season: "Winter",
     typicalTiming: "Weekdays in early December, then the third Thursday of each month, 5–8 p.m.",
@@ -304,6 +332,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "chicago-botanic-garden-free-days",
+    emoji: "🌿",
+    area: "Suburbs",
     name: "Chicago Botanic Garden — Free Admission Days",
     season: "Winter",
     typicalTiming: "About a week in early January and early February, plus MLK Day and Presidents' Day",
@@ -320,6 +350,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "nature-museum-free-days",
+    emoji: "🦋",
+    area: "Chicago",
     name: "Peggy Notebaert Nature Museum — Free Days",
     season: "Winter",
     typicalTiming: "A few days in January and two weeks in February",
@@ -338,6 +370,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "american-writers-museum-free-sundays",
+    emoji: "📚",
+    area: "Chicago",
     name: "American Writers Museum — Free Third Sunday",
     season: "Winter",
     typicalTiming: "Third Sunday of every month",
@@ -353,6 +387,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "dame-myra-hess-concerts",
+    emoji: "🎻",
+    area: "Chicago",
     name: "Dame Myra Hess Memorial Concerts",
     season: "Winter",
     typicalTiming: "Wednesdays at lunchtime",
@@ -370,6 +406,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   // ---------- Spring ----------
   {
     slug: "lincoln-park-conservatory-spring-show",
+    emoji: "🌷",
+    area: "Chicago",
     name: "Lincoln Park Conservatory Spring Flower Show",
     season: "Spring",
     typicalTiming: "Mid-March through early May",
@@ -383,6 +421,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "memorial-day-parades-chicagoland",
+    emoji: "🇺🇸",
+    area: "Suburbs",
     name: "Memorial Day Parades & Ceremonies",
     season: "Spring",
     typicalTiming: "Memorial Day (last Monday of May)",
@@ -399,6 +439,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   // ---------- Summer ----------
   {
     slug: "rosemont-rockin-in-the-park",
+    emoji: "🎸",
+    area: "Suburbs",
     name: "Rockin' in the Park",
     season: "Summer",
     typicalTiming: "Thursdays and select Fridays, late May through early September, 7–10 p.m.",
@@ -413,6 +455,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "wilmette-sounds-of-summer",
+    emoji: "🎶",
+    area: "Suburbs",
     name: "Sounds of Summer",
     season: "Summer",
     typicalTiming: "June through September, various evenings",
@@ -426,6 +470,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "downers-grove-summer-concert-series",
+    emoji: "🎺",
+    area: "Suburbs",
     name: "Summer Concert Series at Fishel Park",
     season: "Summer",
     typicalTiming: "Tuesday evenings, early June through mid-August, music 7–8:30 p.m.",
@@ -442,6 +488,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "oak-park-library-book-fair",
+    emoji: "📖",
+    area: "Suburbs",
     name: "Friends Book Fair at Oak Park Public Library",
     season: "Summer",
     typicalTiming: "A weekend in mid-July",
@@ -458,6 +506,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "lisle-community-band-concerts",
+    emoji: "🎷",
+    area: "Suburbs",
     name: "Lisle Community Band — Concerts in Community Park",
     season: "Summer",
     typicalTiming: "Thursday evenings, late June through mid-July, 7:30 p.m.",
@@ -471,6 +521,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "suburban-fourth-of-july-fireworks",
+    emoji: "🎆",
+    area: "Suburbs",
     name: "Fourth of July Fireworks",
     season: "Summer",
     typicalTiming: "Around July 4th each year (some towns celebrate a day early)",
@@ -487,6 +539,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   // ---------- Fall ----------
   {
     slug: "des-plaines-fall-fest",
+    emoji: "🍂",
+    area: "Suburbs",
     name: "Fall Fest",
     season: "Fall",
     typicalTiming: "A weekend in mid-September",
@@ -501,6 +555,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "st-charles-scarecrow-festival",
+    emoji: "🎃",
+    area: "Suburbs",
     name: "Scarecrow Festival (Scarecrow Weekend)",
     season: "Fall",
     typicalTiming: "A weekend in October, typically the second weekend",
@@ -515,6 +571,8 @@ export const FREE_EVENTS: FreeEvent[] = [
   },
   {
     slug: "barrington-scarecrow-festival",
+    emoji: "🌾",
+    area: "Suburbs",
     name: "Scarecrow Festival",
     season: "Fall",
     typicalTiming: "A Saturday in October, typically 11 a.m.–2 p.m.",
