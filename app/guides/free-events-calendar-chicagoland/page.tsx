@@ -98,7 +98,7 @@ function EventTags({ e }: { e: FreeEvent }) {
   return (
     <span className="flex flex-wrap gap-2">
       <CostBadge cost="FREE" />
-      {e.freeFor && <Tag>{e.freeFor}</Tag>}
+      {e.freeFor && <Tag>{e.freeFor === "Everyone" ? "Open to all" : e.freeFor}</Tag>}
       {e.reserveAhead && <Tag>Book ahead</Tag>}
       {e.calendar?.confidence === "estimated" && <Tag tone="warn">~ Dates not confirmed — check</Tag>}
     </span>

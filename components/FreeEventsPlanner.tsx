@@ -46,9 +46,9 @@ function Tags({ item }: { item: AgendaItem }) {
   return (
     <span className="mt-1 flex flex-wrap gap-1.5">
       <span className="rounded-pill bg-star-red px-2.5 py-0.5 text-sm font-bold text-white">Free</span>
-      {item.freeFor && item.freeFor !== "Everyone" && (
+      {item.freeFor && (
         <span className="rounded-pill bg-flag-blue-tint px-2.5 py-0.5 text-sm font-semibold text-flag-blue-ink">
-          {item.freeFor}
+          {item.forEveryone ? "Open to all" : item.freeFor}
         </span>
       )}
       {item.reserveAhead && (
