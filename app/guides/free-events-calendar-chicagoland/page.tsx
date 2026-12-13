@@ -60,7 +60,7 @@ const FAQS: FaqItem[] = [
       "Often, yes. Events marked \"Book ahead\" ask you to reserve a free ticket online or by phone, and popular days (Shedd, Art Institute) can fill up. Shedd charges a $5 fee to book online, but booking by phone at 312-939-2438 is free.",
   },
   {
-    question: "What does \"not announced yet\" mean?",
+    question: "What does \"Dates not confirmed\" mean?",
     answer:
       "It means the organizer hasn't published this year's dates yet, so we show when it happened last year as a best guess. Check the organizer's site before you go — those dates can move.",
   },
@@ -71,8 +71,10 @@ const FAQS: FaqItem[] = [
   },
 ];
 
+/** Where to go, without repeating the event's own name ("Field Museum — …" → its street address). */
 function placeName(e: FreeEvent): string {
-  return e.location.split(",")[0];
+  const [first, ...rest] = e.location.split(",").map((p) => p.trim());
+  return e.name.startsWith(first) && rest.length > 0 ? rest.join(", ") : first;
 }
 
 function Tag({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "warn" }) {
@@ -89,7 +91,7 @@ function EventTags({ e }: { e: FreeEvent }) {
       <CostBadge cost="FREE" />
       {e.freeFor && <Tag>{e.freeFor}</Tag>}
       {e.reserveAhead && <Tag>Book ahead</Tag>}
-      {e.calendar?.confidence === "estimated" && <Tag tone="warn">~ Not announced yet — check</Tag>}
+      {e.calendar?.confidence === "estimated" && <Tag tone="warn">~ Dates not confirmed — check</Tag>}
     </span>
   );
 }
@@ -102,7 +104,9 @@ export default function FreeEventsCalendarPage() {
   const agenda = buildAgenda(FREE_EVENTS, today, AGENDA_DAYS);
   const agendaEnd = addDays(today, AGENDA_DAYS - 1);
   const lastChecked = FREE_EVENTS.map((e) => e.lastVerified).sort().at(-1)!;
-  const datedCount = agenda.reduce((n, w) => n + w.days.reduce((m, d) => m + d.events.length, 0), 0);
+  const venueCount = new Set(
+    [...ongoing, ...weekly, ...agenda.flatMap((w) => w.days.flatMap((d) => d.events))].map((e) => e.slug),
+  ).size;
 
   const crumbs = [
     { name: "Home", path: "/" },
@@ -134,9 +138,9 @@ export default function FreeEventsCalendarPage() {
       </h1>
 
       <p className="mt-5 text-xl leading-relaxed text-ink">
-        Free museum days, holiday markets and concerts across Chicago and the suburbs — {datedCount} free
-        days in the next ten weeks, listed week by week with hours, who gets in free, and whether you need
-        to book.
+        Free museum days, holiday markets and concerts across Chicago and the suburbs — {venueCount} places
+        with free days in the next ten weeks, listed week by week with hours, who gets in free, and whether
+        you need to book.
       </p>
       <p className="mt-3 text-base text-ink-muted">
         Dates last checked {formatShort(lastChecked)}, {lastChecked.slice(0, 4)}. Every date comes from the
@@ -222,7 +226,7 @@ export default function FreeEventsCalendarPage() {
                               {e.name}
                             </a>
                             <p className="mt-1 text-base text-ink-muted">
-                              {e.hours ? `${e.hours} · ` : ""}
+                              {(e.dateNotes?.[day.date] ?? e.hours) ? `${e.dateNotes?.[day.date] ?? e.hours} · ` : ""}
                               {placeName(e)}
                             </p>
                             <div className="mt-2">

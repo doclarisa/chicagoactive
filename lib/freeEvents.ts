@@ -49,6 +49,8 @@ export type FreeEvent = {
   freeFor?: string;
   /** True when the organizer asks you to book a free ticket ahead. */
   reserveAhead?: boolean;
+  /** Per-day hours that differ from `hours`, keyed by ISO date (e.g. an evening-only free night). */
+  dateNotes?: Record<string, string>;
 };
 
 /** Expand "a–b" day spans into ISO dates: days(2027, 1, [4, [11, 19]]) → 2027-01-04, 2027-01-11 … 2027-01-19. */
@@ -178,6 +180,15 @@ export const FREE_EVENTS: FreeEvent[] = [
     ],
     freeFor: "Illinois residents",
     reserveAhead: true,
+    dateNotes: {
+      "2026-12-15": "Evening only, 5–9 p.m.",
+      "2027-01-05": "9 a.m.–9 p.m.",
+      "2027-01-12": "9 a.m.–9 p.m.",
+      "2027-01-18": "9 a.m.–9 p.m.",
+      "2027-01-19": "9 a.m.–9 p.m.",
+      "2027-01-26": "9 a.m.–9 p.m.",
+      "2027-02-02": "9 a.m.–9 p.m.",
+    },
     calendar: onDates([
       "2026-12-15",
       ...days(2027, 1, [[4, 8], [11, 19], [26, 28]]),
@@ -254,6 +265,14 @@ export const FREE_EVENTS: FreeEvent[] = [
     ],
     freeFor: "Illinois residents",
     reserveAhead: true,
+    dateNotes: {
+      "2026-12-14": "11 a.m.–5 p.m.",
+      "2026-12-16": "11 a.m.–5 p.m.",
+      "2026-12-17": "11 a.m.–8 p.m.",
+      "2026-12-18": "11 a.m.–5 p.m.",
+      "2027-01-21": "Evening only, 5–8 p.m.",
+      "2027-02-18": "Evening only, 5–8 p.m.",
+    },
     calendar: onDates(["2026-12-14", "2026-12-16", "2026-12-17", "2026-12-18", "2027-01-21", "2027-02-18"]),
   },
   {
