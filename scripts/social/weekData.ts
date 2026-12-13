@@ -1,0 +1,132 @@
+// Builds the data for the weekly "Free this week in Chicagoland" social post
+// from the same event list the website uses (lib/freeEvents.ts), so the post
+// always matches the calendar page.
+//
+//   npx tsx scripts/social/weekData.ts                # the coming Mon–Sun
+//   npx tsx scripts/social/weekData.ts 2027-01-04     # the week starting that Monday
+//
+// Prints JSON to stdout; scripts/social/render_weekly.py turns it into images.
+
+import { FREE_EVENTS, type FreeEvent } from "../../lib/freeEvents";
+import {
+  addDays,
+  chicagoTodayIso,
+  eventsOnDay,
+  formatShort,
+  mondayOf,
+  ongoingEvents,
+  weekdayShort,
+  weeklyEvents,
+} from "../../lib/eventAgenda";
+
+const PAGE_URL = "https://www.chicagoactiveseniors.com/guides/free-events-calendar-chicagoland";
+const MAX_LINES = 6;
+
+type Line = { emoji: string; name: string; when: string; note: string; kind: "dated" | "weekly" };
+
+function shortName(e: FreeEvent): string {
+  return e.name.split(" — ")[0].replace(/ Winter Flower Show$/, " flower show");
+}
+
+function who(e: FreeEvent): string {
+  const parts: string[] = [];
+  if (e.freeFor === "Illinois residents") parts.push("IL residents");
+  else if (e.freeFor === "Chicago residents") parts.push("Chicago residents");
+  else if (e.freeFor === "Everyone") parts.push("open to all");
+  if (e.reserveAhead) parts.push("book ahead");
+  if (e.calendar?.confidence === "estimated") parts.push("dates not confirmed");
+  return parts.join(" · ");
+}
+
+/** ["2026-12-14","2026-12-15","2026-12-16"] → "Mon–Wed"; non-consecutive → "Mon, Wed & Fri". */
+function dayList(dates: string[]): string {
+  if (dates.length === 1) return `${weekdayShort(dates[0])}, ${formatShort(dates[0])}`;
+  const runs: string[][] = [];
+  for (const d of dates) {
+    const last = runs.at(-1);
+    if (last && addDays(last.at(-1)!, 1) === d) last.push(d);
+    else runs.push([d]);
+  }
+  const parts = runs.map((r) => (r.length >= 3 ? `${weekdayShort(r[0])}–${weekdayShort(r.at(-1)!)}` : r.map(weekdayShort).join(", ")));
+  if (parts.length === 1) return parts[0];
+  return `${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
+}
+
+function main() {
+  const arg = process.argv[2];
+  const today = chicagoTodayIso();
+  const weekStart = arg ? mondayOf(arg) : addDays(mondayOf(today), 7);
+  const weekEnd = addDays(weekStart, 6);
+  const weekDates = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
+
+  // Social posts only include dates the organizer has confirmed — a guessed
+  // date is fine on the website (it's labeled) but not in a public post.
+  const confirmed = FREE_EVENTS.filter((e) => e.calendar?.confidence === "confirmed");
+  const ongoing = ongoingEvents(confirmed, weekStart, weekEnd);
+  const weekly = weeklyEvents(confirmed, weekStart, weekEnd);
+  const skip = new Set([...ongoing, ...weekly].map((e) => e.slug));
+
+  // Dated events: which days of this week each one is free.
+  const datedDays = new Map<string, string[]>();
+  for (const d of weekDates)
+    for (const e of eventsOnDay(d, confirmed))
+      if (!skip.has(e.slug)) datedDays.set(e.slug, [...(datedDays.get(e.slug) ?? []), d]);
+
+  const bySlug = new Map(FREE_EVENTS.map((e) => [e.slug, e]));
+  const lines: Line[] = [];
+
+  for (const [slug, dates] of [...datedDays.entries()].sort((a, b) => a[1][0].localeCompare(b[1][0]))) {
+    const e = bySlug.get(slug)!;
+    let when = dayList(dates);
+    const note = dates.length === 1 ? e.dateNotes?.[dates[0]] : undefined;
+    if (note) when += ` (${note.replace(/^Evening only, /, "evening, ")})`;
+    else if (dates.length === 1 && e.hours) when += `, ${e.hours}`;
+    lines.push({ emoji: e.emoji ?? "🎈", name: shortName(e), when, note: who(e), kind: "dated" });
+  }
+  for (const e of weekly) {
+    const days = weekDates.filter((d) => eventsOnDay(d, [e]).length > 0);
+    if (days.length === 0) continue;
+    lines.push({
+      emoji: e.emoji ?? "🎈",
+      name: shortName(e),
+      when: `${dayList(days)}${e.hours ? `, ${e.hours}` : ""}`,
+      note: who(e),
+      kind: "weekly",
+    });
+  }
+  // Month-long events go on one shared line at the bottom of the image.
+  const ongoingShort = ongoing.map((e) => ({
+    emoji: e.emoji ?? "🎈",
+    name: shortName(e).replace(/ Conservatory flower show$/, " flower show"),
+    until: e.calendar!.end <= weekEnd ? `ends ${formatShort(e.calendar!.end)}` : `to ${formatShort(e.calendar!.end)}`,
+  }));
+  const ongoingCaption = ongoing.map(
+    (e) => `${e.emoji ?? "🎈"} ${shortName(e)} – through ${formatShort(e.calendar!.end)}${who(e) ? ` (${who(e)})` : ""}`,
+  );
+
+  const shown = lines.slice(0, MAX_LINES);
+  const hidden = lines.length - shown.length;
+  const range =
+    weekStart.slice(5, 7) === weekEnd.slice(5, 7)
+      ? `${formatShort(weekStart)} – ${Number(weekEnd.slice(8, 10))}`
+      : `${formatShort(weekStart)} – ${formatShort(weekEnd)}`;
+
+  const link = `${PAGE_URL}?utm_source=facebook&utm_medium=social&utm_campaign=weekly-free-days`;
+  const caption = [
+    `Free this week in Chicagoland (${range}) 🎉`,
+    "",
+    ...lines.map((l) => `${l.emoji} ${l.name} – ${l.when}${l.note ? ` (${l.note})` : ""}`),
+    ...(ongoingCaption.length ? ["", "Also going on now:", ...ongoingCaption] : []),
+    "",
+    "Hours, addresses and booking links for every one:",
+    `👉 ${link}`,
+    "",
+    "Know someone who'd enjoy this? Tag or share with them 💙",
+    "",
+    "#Chicago #ChicagoSeniors #FreeThingsToDoChicago #ActiveAging",
+  ].join("\n");
+
+  console.log(JSON.stringify({ weekStart, weekEnd, range, lines: shown, hiddenCount: hidden, ongoing: ongoingShort, caption, link }, null, 2));
+}
+
+main();
