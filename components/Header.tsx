@@ -3,7 +3,7 @@ import SearchBox from "./SearchBox";
 
 export default function Header() {
   return (
-    <header className="bg-white">
+    <header className="bg-white print:hidden">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 sm:px-6">
         <Link
           href="/"

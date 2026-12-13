@@ -107,7 +107,7 @@ export default async function Home() {
               The free events calendar →
             </span>
             <span className="mt-1 text-base text-ink-muted">
-              A month-by-month calendar of free markets, concerts, parades &amp; festivals all year
+              Free museum days, markets &amp; concerts, week by week — with hours and who gets in free
               round
             </span>
           </Link>

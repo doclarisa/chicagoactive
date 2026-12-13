@@ -38,10 +38,35 @@ export type FreeEvent = {
     start: string;
     end: string;
     weekdays?: number[]; // 0=Sun..6=Sat
-    displayMode: "range" | "weekly" | "marker";
+    /** "dates": only the exact ISO days listed in `dates` (museum free days). */
+    displayMode: "range" | "weekly" | "marker" | "dates";
+    dates?: string[];
     confidence: "confirmed" | "estimated";
   };
+  /** Short hours line for the agenda, e.g. "9 a.m.–5 p.m." — only when the source states it. */
+  hours?: string;
+  /** Who gets in free, when it isn't everyone (e.g. "Illinois residents"). */
+  freeFor?: string;
+  /** True when the organizer asks you to book a free ticket ahead. */
+  reserveAhead?: boolean;
 };
+
+/** Expand "a–b" day spans into ISO dates: days(2027, 1, [4, [11, 19]]) → 2027-01-04, 2027-01-11 … 2027-01-19. */
+function days(year: number, month1: number, spec: (number | [number, number])[]): string[] {
+  const out: string[] = [];
+  const mm = String(month1).padStart(2, "0");
+  for (const part of spec) {
+    const [from, to] = Array.isArray(part) ? part : [part, part];
+    for (let d = from; d <= to; d++) out.push(`${year}-${mm}-${String(d).padStart(2, "0")}`);
+  }
+  return out;
+}
+
+/** calendar block for an event that happens only on specific listed days. */
+function onDates(dates: string[], confidence: "confirmed" | "estimated" = "confirmed") {
+  const sorted = [...dates].sort();
+  return { start: sorted[0], end: sorted[sorted.length - 1], dates: sorted, displayMode: "dates" as const, confidence };
+}
 
 export const FREE_EVENTS: FreeEvent[] = [
   // ---------- Winter ----------
@@ -105,12 +130,195 @@ export const FREE_EVENTS: FreeEvent[] = [
     typicalTiming: "Every day, January through February (except MLK Day and Presidents' Day)",
     location: "Brookfield Zoo Chicago, Brookfield",
     county: "Cook",
-    sourceUrl: "https://www.brookfieldzoo.org/discounts-and-free-days",
-    lastVerified: "2026-11-01",
+    sourceUrl: "https://brookfieldzoo.org/discountsandaccessprograms",
+    lastVerified: "2026-12-12",
     blurb:
       "Free general admission every day for two full months — the zoo's own quiet season, with cold-weather animals at their most active. Parking still costs money even on free days.",
-    verifyNotes: ["The zoo sets a new free-day schedule every year, typically announced in December — confirm current dates on brookfieldzoo.org."],
+    verifyNotes: [
+      "As of Dec 12, 2026 the zoo hadn't posted its 2027 free days. In 2026 they ran Jan 5–Feb 28, except Jan 19 and Feb 16 — check brookfieldzoo.org before you go.",
+    ],
     calendar: { start: "2027-01-04", end: "2027-02-28", displayMode: "range", confidence: "estimated" },
+  },
+
+  // ---------- Winter museum free days (Illinois residents) ----------
+  // Every date below was read off the institution's own page on 2026-12-12,
+  // except the Nature Museum, Obama Presidential Center and Art Institute
+  // evening dates, which come from Choose Chicago's list (the museums' own
+  // pages wouldn't load) — those carry a note saying so.
+  {
+    slug: "field-museum-free-wednesdays",
+    name: "Field Museum — Free Wednesdays",
+    season: "Winter",
+    typicalTiming: "Every Wednesday for Illinois residents (listed through April 28, 2027)",
+    location: "Field Museum, 1400 S. DuSable Lake Shore Dr., Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.fieldmuseum.org/our-events/free-wednesdays",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free basic admission every Wednesday — SUE the T. rex, the Egypt tomb and the halls of animals. Wednesdays are usually calmer than weekends.",
+    verifyNotes: ["Bring an Illinois driver's license or state ID. Special exhibits and 3D movies cost extra."],
+    hours: "9 a.m.–5 p.m.",
+    freeFor: "Illinois residents",
+    reserveAhead: true,
+    calendar: { start: "2026-12-16", end: "2027-04-28", weekdays: [3], displayMode: "weekly", confidence: "confirmed" },
+  },
+  {
+    slug: "shedd-aquarium-illinois-free-days",
+    name: "Shedd Aquarium — Illinois Resident Free Days",
+    season: "Winter",
+    typicalTiming: "Select days in January and February, plus Tuesday free evenings",
+    location: "Shedd Aquarium, 1200 S. DuSable Lake Shore Dr., Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.sheddaquarium.org/plan-a-visit/Illinois-Resident-Free-Days",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free entry to the whole aquarium, including the penguins and the Caribbean Reef. Most free days are 9 a.m.–5 p.m.; several Tuesdays stay open until 9 p.m.",
+    verifyNotes: [
+      "Booking online adds a $5 fee per order; booking by phone at 312-939-2438 (9 a.m.–4 p.m.) is free. Dec 15 is an evening-only free night, 5–9 p.m.",
+    ],
+    freeFor: "Illinois residents",
+    reserveAhead: true,
+    calendar: onDates([
+      "2026-12-15",
+      ...days(2027, 1, [[4, 8], [11, 19], [26, 28]]),
+      ...days(2027, 2, [[2, 4], 11]),
+    ]),
+  },
+  {
+    slug: "griffin-msi-illinois-free-days",
+    name: "Griffin Museum of Science and Industry — Free Days",
+    season: "Winter",
+    typicalTiming: "Most weekdays from mid-January through February",
+    location: "Griffin Museum of Science and Industry, 5700 S. DuSable Lake Shore Dr., Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.griffinmsi.org/zipcode-validation",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free general admission to the coal mine, the U-505 submarine and the giant train layout. It's a big building with a lot of walking, so plan on seeing one or two areas, not all of it.",
+    verifyNotes: ["Enter your ZIP code on the museum's page and bring proof of residency. Giant Dome Theater films cost extra."],
+    freeFor: "Illinois residents",
+    reserveAhead: true,
+    calendar: onDates([
+      ...days(2027, 1, [[11, 13], [24, 27], 31]),
+      ...days(2027, 2, [[1, 4], [8, 11], [16, 18], [22, 25]]),
+    ]),
+  },
+  {
+    slug: "chicago-history-museum-free-days",
+    name: "Chicago History Museum — Free Days",
+    season: "Winter",
+    typicalTiming: "Late January, and Tuesday–Friday most of February (including MLK Day and Presidents' Day)",
+    location: "Chicago History Museum, 1601 N. Clark St., Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.chicagohistory.org/visit/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "A museum about the city itself — the Great Fire of 1871, the 1893 World's Fair and Chicago neighborhoods. Smaller than the lakefront museums, so it's a good pick if you want a free day without miles of walking.",
+    hours: "9:30 a.m.–4:30 p.m.",
+    freeFor: "Illinois residents",
+    calendar: onDates([
+      "2026-12-16",
+      ...days(2027, 1, [[18, 22], [26, 29]]),
+      ...days(2027, 2, [[2, 5], [9, 12], [15, 19], [23, 27]]),
+    ]),
+  },
+  {
+    slug: "adler-planetarium-illinois-free-days",
+    name: "Adler Planetarium — Illinois Resident Free Days",
+    season: "Winter",
+    typicalTiming: "A few select days each month",
+    location: "Adler Planetarium, 1300 S. DuSable Lake Shore Dr., Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.adlerplanetarium.org/tickets/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free museum entry to the exhibits on space and the history of astronomy, with one of the best skyline views in the city from the lakefront out front.",
+    verifyNotes: ["Free tickets are booked online in advance. Sky shows are not included — add them on at checkout if you want one."],
+    freeFor: "Illinois residents",
+    reserveAhead: true,
+    calendar: onDates([...days(2027, 1, [6, 8, 12, 14, 26]), ...days(2027, 2, [[1, 5], 8, 22])]),
+  },
+  {
+    slug: "art-institute-free-hours",
+    name: "Art Institute of Chicago — Free Hours",
+    season: "Winter",
+    typicalTiming: "Weekdays in early December, then the third Thursday of each month, 5–8 p.m.",
+    location: "Art Institute of Chicago, 111 S. Michigan Ave., Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.artic.edu/visit/free-admission",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free entry to one of the world's great art museums — the Impressionists, Nighthawks, American Gothic.",
+    verifyNotes: [
+      "Reserve free tickets online; residency is checked by the ZIP code on your billing address. The museum is usually closed Tuesdays. January and February dates are from Choose Chicago's list.",
+    ],
+    freeFor: "Illinois residents",
+    reserveAhead: true,
+    calendar: onDates(["2026-12-14", "2026-12-16", "2026-12-17", "2026-12-18", "2027-01-21", "2027-02-18"]),
+  },
+  {
+    slug: "chicago-botanic-garden-free-days",
+    name: "Chicago Botanic Garden — Free Admission Days",
+    season: "Winter",
+    typicalTiming: "About a week in early January and early February, plus MLK Day and Presidents' Day",
+    location: "Chicago Botanic Garden, 1000 Lake Cook Rd., Glencoe",
+    county: "Cook",
+    sourceUrl: "https://www.chicagobotanic.org/visit/free-admission-opportunities",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free admission to the greenhouses — warm, green and in bloom in the middle of winter — plus the snowy outdoor gardens if you're up for it. The easiest big free day for the north suburbs.",
+    verifyNotes: ["Free tickets must be booked ahead (up to two months out). Parking is not free on free days."],
+    freeFor: "Illinois residents",
+    reserveAhead: true,
+    calendar: onDates([...days(2027, 1, [[4, 10], 18, 31]), ...days(2027, 2, [[1, 5], 15])]),
+  },
+  {
+    slug: "nature-museum-free-days",
+    name: "Peggy Notebaert Nature Museum — Free Days",
+    season: "Winter",
+    typicalTiming: "A few days in January and two weeks in February",
+    location: "Peggy Notebaert Nature Museum, 2430 N. Cannon Dr., Chicago",
+    county: "Cook",
+    sourceUrl: "https://www.choosechicago.com/articles/museums-art/free-museum-days-in-chicago/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "A small, easy-to-walk nature museum in Lincoln Park. The warm butterfly room is the highlight on a gray winter day.",
+    verifyNotes: [
+      "Dates are from Choose Chicago's list — the museum's own site wouldn't load when we checked. A $10 household donation is suggested, and the Butterfly Haven is a $5 add-on.",
+    ],
+    freeFor: "Illinois residents",
+    reserveAhead: true,
+    calendar: onDates([...days(2027, 1, [[11, 13]]), ...days(2027, 2, [[1, 5], [8, 11]])]),
+  },
+  {
+    slug: "american-writers-museum-free-sundays",
+    name: "American Writers Museum — Free Third Sunday",
+    season: "Winter",
+    typicalTiming: "Third Sunday of every month",
+    location: "American Writers Museum, 180 N. Michigan Ave., Chicago",
+    county: "Cook",
+    sourceUrl: "https://americanwritersmuseum.org/chicago-museum-free-days/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "A compact one-floor museum about American authors — easy to see in an hour or two, and free for everyone (not just Illinois residents) once a month.",
+    hours: "10 a.m.–5 p.m.",
+    freeFor: "Everyone",
+    calendar: onDates(["2026-12-20", "2027-01-17", "2027-02-21"]),
+  },
+  {
+    slug: "dame-myra-hess-concerts",
+    name: "Dame Myra Hess Memorial Concerts",
+    season: "Winter",
+    typicalTiming: "Wednesdays at lunchtime",
+    location: "Seventeenth Church of Christ, Scientist, 55 E. Wacker Dr., Chicago",
+    county: "Cook",
+    sourceUrl: "https://classicalmusicchicago.org/",
+    lastVerified: "2026-12-12",
+    blurb:
+      "Free live classical chamber music in the Loop on a weekday afternoon — a long-running Chicago tradition. Come early for a good seat.",
+    verifyNotes: ["Check the start time on the concert's page — the listing we found gives the dates but not the time."],
+    freeFor: "Everyone",
+    calendar: onDates(["2027-01-06", "2027-01-13", "2027-01-20"]),
   },
 
   // ---------- Spring ----------

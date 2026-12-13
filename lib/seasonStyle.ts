@@ -2,8 +2,8 @@ import type { EventSeason } from "@/lib/freeEvents";
 
 // Reuses the site's existing category palette (lib/categoryStyles.ts) instead
 // of inventing new colors, so season color-coding stays visually consistent
-// with the rest of the site. Shared between the season list and the month
-// calendar grid on /guides/free-events-calendar-chicagoland.
+// with the rest of the site. Used by the season list on
+// /guides/free-events-calendar-chicagoland.
 export const SEASON_STYLE: Record<
   EventSeason,
   { icon: string; tint: string; ink: string; border: string; dot: string }
