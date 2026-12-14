@@ -5,7 +5,7 @@ import { getPublishedListingsSafe } from "@/lib/db";
 import { CITIES } from "@/lib/cities";
 import { COUNTIES } from "@/lib/counties";
 import { categoryLabel } from "@/lib/categories";
-import { breadcrumbSchema, articleSchema } from "@/lib/schema";
+import { articleSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FreeVsPaidByCountyChart from "@/components/FreeVsPaidByCountyChart";
 import { BLOG_POSTS } from "@/lib/blog";
@@ -83,11 +83,6 @@ export default async function ChicagoSuburbsFreeSeniorProgramsPost() {
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger

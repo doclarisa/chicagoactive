@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedListingsSafe } from "@/lib/db";
 import { COUNTIES } from "@/lib/counties";
-import { breadcrumbSchema, itemListSchema, type FaqItem } from "@/lib/schema";
+import { itemListSchema, type FaqItem } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CostBadge from "@/components/CostBadge";
 import PageFaq from "@/components/PageFaq";
@@ -86,11 +86,6 @@ export default async function SeniorActivityCentersPage() {
 
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger

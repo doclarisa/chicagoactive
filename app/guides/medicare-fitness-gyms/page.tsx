@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TIER1_GYMS, TOTAL_GYM_COUNT, GYM_SPOKES, countyCounts } from "@/lib/medicareGyms";
-import { breadcrumbSchema, localBusinessSchema } from "@/lib/schema";
+import { localBusinessSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const TITLE = "SilverSneakers & Medicare Fitness Gyms in Chicagoland";
@@ -27,11 +27,6 @@ export default function MedicareFitnessGymsPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       {TIER1_GYMS.map((gym) => (
         <script
           key={gym.slug}

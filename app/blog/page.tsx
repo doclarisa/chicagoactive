@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BLOG_POSTS } from "@/lib/blog";
-import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
+import { itemListSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const TITLE = "Blog";
@@ -34,11 +34,6 @@ export default function BlogIndexPage() {
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
