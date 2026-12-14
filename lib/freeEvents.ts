@@ -82,15 +82,17 @@ export const FREE_EVENTS: FreeEvent[] = [
     area: "Chicago & suburbs",
     name: "Christkindlmarket",
     season: "Winter",
-    typicalTiming: "Late November through Christmas Eve (Aurora and Wrigleyville run into early January)",
+    typicalTiming: "Nov 20 – Dec 24, 2026 at Daley Plaza and in Aurora (Aurora Thursday–Sunday); Wrigleyville stays open through Dec 31",
     location: "Daley Plaza (Chicago), Wrigleyville (Chicago), and RiverEdge Park (Aurora)",
     county: "Cook / Kane",
     sourceUrl: "https://christkindlmarket.com/",
-    lastVerified: "2026-11-01",
+    lastVerified: "2026-12-13",
     blurb:
       "A German-style holiday market with free admission at all three locations — wooden stalls, mulled wine, and ornaments. The Aurora location is the one actually in the suburbs, with 60+ vendors and easier parking than the Loop.",
-    verifyNotes: ["Bring cash — many vendors don't take cards. Confirm each year's exact open/close dates on christkindlmarket.com."],
-    calendar: { start: "2026-11-20", end: "2027-01-03", displayMode: "range", confidence: "confirmed" },
+    verifyNotes: [
+      "Daley Plaza and Aurora close on Christmas Eve, Dec 24 (Christmas Eve hours are shorter). The Wrigleyville market at Gallagher Way stays open through Dec 31, closed Christmas Day.",
+    ],
+    calendar: { start: "2026-11-20", end: "2026-12-24", displayMode: "range", confidence: "confirmed" },
   },
   {
     slug: "zoolights-lincoln-park-zoo",
