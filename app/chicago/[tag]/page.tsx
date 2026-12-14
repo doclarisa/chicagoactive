@@ -35,7 +35,9 @@ export async function generateMetadata({
   const title = `${freePrefix}${cell.h1} (${year})${countSuffix}`;
   const description = `Free and low-cost ${cell.h1} — DFSS neighborhood senior centers plus citywide programs.`;
   return {
-    title,
+    // absolute: drop the brand-suffix template -- these titles are already
+    // close to Google's ~60-char display budget.
+    title: { absolute: title },
     description,
     alternates: { canonical: `/chicago/${cell.tag}` },
     openGraph: { title, description },

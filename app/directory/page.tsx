@@ -42,11 +42,12 @@ const PAGE_FAQS: FaqItem[] = [
 // string -- a bare "Directory" told a searcher nothing about scope.
 export async function generateMetadata(): Promise<Metadata> {
   const all = await getPublishedListingsSafe();
-  const year = new Date().getFullYear();
-  const title = `Chicagoland Senior Activities Directory (${year}) — ${all.length} Free & Low-Cost Programs`;
+  const title = `Chicagoland Senior Activities Directory: ${all.length} Programs`;
   const description = `Browse all ${all.length} free and low-cost activities for active adults 50+ across Chicagoland -- filter by county, category, cost, and day.`;
   return {
-    title,
+    // absolute: drop the brand-suffix template -- keeps this well under
+    // Google's ~60-char display budget.
+    title: { absolute: title },
     description,
     alternates: { canonical: "/directory" },
     openGraph: { title, description },

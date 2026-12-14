@@ -38,7 +38,11 @@ export async function generateMetadata({
   const title = `${freePrefix}${page.h1} (${year})${countSuffix}`;
   const description = `Free and low-cost ${page.h1} — browse by county across Cook, DuPage, Will, Lake, Kane, McHenry, and Kendall.`;
   return {
-    title,
+    // absolute: these auto-generated titles are already at the edge of
+    // Google's ~60-char display budget before the brand suffix; dropping
+    // the parent layout's "%s | Active Chicagoland" template here keeps
+    // the keyword-bearing part from getting truncated.
+    title: { absolute: title },
     description,
     alternates: { canonical: `/activities/${page.slug}` },
     openGraph: { title, description },
