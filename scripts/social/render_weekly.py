@@ -6,6 +6,7 @@
 Writes to OUT_DIR:
     free-this-week-<date>-facebook.png   1080x1350 (Facebook and Instagram feed)
     free-this-week-<date>-pinterest.png  1000x1500 (Pinterest pin)
+    free-this-week-<date>-email.png      1200 wide, height fits content (newsletter; shows at 600px wide, sharp on phones)
     caption-facebook.txt / caption-nextdoor.txt / caption-pinterest.txt
         same text, with the link tagged per site so analytics shows which
         one brought visitors.
@@ -116,10 +117,20 @@ def main() -> None:
     work = Path(tempfile.mkdtemp())
     fonts = nunito_css(work)
 
-    sizes = {"facebook": (1080, 1350), "pinterest": (1000, 1500)}
+    # None height = as tall as the content (email images can be any height).
+    sizes = {"facebook": (1080, 1350), "pinterest": (1000, 1500), "email": (1200, None)}
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for name, (w, h) in sizes.items():
+            if h is None:
+                page = browser.new_page(viewport={"width": w, "height": 800})
+                page_file = work / f"{name}.html"
+                page_file.write_text(page_html(data, w, 0, fonts, 40))
+                page.goto(page_file.as_uri())
+                page.wait_for_timeout(300)
+                page.screenshot(path=str(out / f"free-this-week-{data['weekStart']}-{name}.png"), full_page=True)
+                page.close()
+                continue
             page = browser.new_page(viewport={"width": w, "height": h})
             # Start with big text and step down until everything, footer
             # included, fits on the image.

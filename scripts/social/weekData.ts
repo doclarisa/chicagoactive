@@ -4,6 +4,7 @@
 //
 //   npx tsx scripts/social/weekData.ts                # the coming Mon–Sun
 //   npx tsx scripts/social/weekData.ts 2027-01-04     # the week starting that Monday
+//   npx tsx scripts/social/weekData.ts 2026-12-16 2026-12-20   # an exact date range (e.g. Wed–Sun for the email)
 //
 // Prints JSON to stdout; scripts/social/render_weekly.py turns it into images.
 
@@ -22,7 +23,7 @@ import {
 const PAGE_URL = "https://www.chicagoactiveseniors.com/guides/free-events-calendar-chicagoland";
 const MAX_LINES = 6;
 
-type Line = { emoji: string; name: string; when: string; note: string; kind: "dated" | "weekly" };
+type Line = { emoji: string; name: string; when: string; note: string; kind: "dated" | "weekly"; first: string };
 
 function shortName(e: FreeEvent): string {
   return e.name.split(" — ")[0].replace(/ Winter Flower Show$/, " flower show");
@@ -53,11 +54,13 @@ function dayList(dates: string[]): string {
 }
 
 function main() {
-  const arg = process.argv[2];
+  const [arg, endArg] = process.argv.slice(2);
   const today = chicagoTodayIso();
-  const weekStart = arg ? mondayOf(arg) : addDays(mondayOf(today), 7);
-  const weekEnd = addDays(weekStart, 6);
-  const weekDates = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
+  // Two dates = exact range; one date = that date's Mon–Sun week; none = next Mon–Sun.
+  const weekStart = endArg ? arg : arg ? mondayOf(arg) : addDays(mondayOf(today), 7);
+  const weekEnd = endArg ?? addDays(weekStart, 6);
+  const weekDates: string[] = [];
+  for (let d = weekStart; d <= weekEnd; d = addDays(d, 1)) weekDates.push(d);
 
   // Social posts only include dates the organizer has confirmed — a guessed
   // date is fine on the website (it's labeled) but not in a public post.
@@ -81,7 +84,7 @@ function main() {
     const note = dates.length === 1 ? e.dateNotes?.[dates[0]] : undefined;
     if (note) when += ` (${note.replace(/^Evening only, /, "evening, ")})`;
     else if (dates.length === 1 && e.hours) when += `, ${e.hours}`;
-    lines.push({ emoji: e.emoji ?? "🎈", name: shortName(e), when, note: who(e), kind: "dated" });
+    lines.push({ emoji: e.emoji ?? "🎈", name: shortName(e), when, note: who(e), kind: "dated", first: dates[0] });
   }
   for (const e of weekly) {
     const days = weekDates.filter((d) => eventsOnDay(d, [e]).length > 0);
@@ -92,8 +95,11 @@ function main() {
       when: `${dayList(days)}${e.hours ? `, ${e.hours}` : ""}`,
       note: who(e),
       kind: "weekly",
+      first: days[0],
     });
   }
+  // Date order, so a Wednesday weekly event sits with the other Wednesday ones.
+  lines.sort((a, b) => a.first.localeCompare(b.first));
   // Month-long events go on one shared line at the bottom of the image.
   const ongoingShort = ongoing.map((e) => ({
     emoji: e.emoji ?? "🎈",
