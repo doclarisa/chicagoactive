@@ -10,6 +10,7 @@ export const OPERATOR_TYPES = [
   { slug: "forest-preserve", label: "Forest Preserve District" },
   { slug: "nonprofit", label: "Nonprofit" },
   { slug: "city-agency", label: "City / Township Agency" },
+  { slug: "business", label: "Business" },
 ] as const;
 
 export type OperatorTypeSlug = (typeof OPERATOR_TYPES)[number]["slug"];
