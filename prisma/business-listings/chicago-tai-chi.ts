@@ -36,4 +36,4 @@ async function main() {
   console.log("upserted", chicagoTaiChi.slug);
 }
 
-if (require.main === module) main();
+main().catch((e) => { console.error(e); process.exit(1); });
