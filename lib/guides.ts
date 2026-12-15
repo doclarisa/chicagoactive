@@ -23,6 +23,7 @@ export const INDEXED_GUIDE_SLUGS = new Set([
   "free-events-calendar-chicagoland",
   "medicare-fitness-gyms",
   "pickleball-facilities",
+  "senior-transportation-chicago",
 ]);
 
 // Roundups & guides — editorial content that carries affiliate links.
@@ -30,6 +31,19 @@ export const INDEXED_GUIDE_SLUGS = new Set([
 // local organization's own program, only a national booking program a
 // reader might use for a trip further afield.
 export const GUIDES: Guide[] = [
+  {
+    // Rendered by a dedicated static route (app/guides/senior-transportation-chicago/page.tsx),
+    // not the generic [slug] template -- this entry exists only so the sitemap
+    // and /guides index page pick it up. dek/intro/offers below are unused
+    // dead fallback data; the real content lives in the dedicated page.
+    slug: "senior-transportation-chicago",
+    title: "Senior Transportation in Chicago and the Suburbs",
+    dek: "Free and half-price transit fares, township Dial-a-Ride, paratransit and taxi rides, and volunteer drivers -- who qualifies and how to sign up.",
+    intro:
+      "Six ways Chicagoland seniors get around without driving, from the Ride Free permit to volunteer drivers.",
+    offers: [],
+    exitRampPrompt: "Need a ride there?",
+  },
   {
     // Rendered by a dedicated static route (app/guides/day-trips-from-chicago/page.tsx),
     // not the generic [slug] template — this entry exists only so the
