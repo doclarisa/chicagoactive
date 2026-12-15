@@ -39,8 +39,7 @@ export const GUIDES: Guide[] = [
     slug: "senior-transportation-chicago",
     title: "Senior Transportation in Chicago and the Suburbs",
     dek: "Free and half-price transit fares, township Dial-a-Ride, paratransit and taxi rides, and volunteer drivers -- who qualifies and how to sign up.",
-    intro:
-      "Six ways Chicagoland seniors get around without driving, from the Ride Free permit to volunteer drivers.",
+    intro: "Six ways Chicagoland seniors get around without driving, from the Ride Free permit to volunteer drivers.",
     offers: [],
     exitRampPrompt: "Need a ride there?",
   },
