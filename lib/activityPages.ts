@@ -186,6 +186,34 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
     intro:
       "Skokie Public Library's Mango Languages access covers 60+ languages for its Adult Learners program, and Indian Prairie Public Library in Darien pairs ESL instruction with citizenship preparation and genealogy research help — two of 14 language-learning listings across the region, most folded into a library's wider adult-services programs rather than run as standalone classes.",
   },
+  // Exception to the 10+ metro gate (see file header): "cooking classes
+  // chicago" gets ~990 searches/month, a top-3 term in the pilot keyword
+  // list, which outweighs the thin 5-listing count. Compensate with a
+  // fuller hand-written intro/FAQ rather than a bare card dump.
+  {
+    slug: "cooking-classes-for-seniors",
+    tag: "cooking-classes",
+    h1: "Cooking Classes for Seniors in Chicagoland",
+    intro:
+      "The Chopping Block's Lincoln Square school runs hands-on classes and multi-day boot camps alongside wine and cocktail sessions, and Marcel's Culinary Experience in Glen Ellyn pairs chef demonstrations with hands-on technique classes for every skill level — part of a small but established lineup of recreational cooking schools across the region, from Sur La Table's Michigan Avenue and Naperville locations to Whole Foods Market's own classroom in Lincoln Park.",
+    faqs: [
+      {
+        question: "Are these cooking classes free?",
+        answer:
+          "No -- unlike most park-district and library programs on this site, these are paid classes run by cooking schools and retailers, typically $50-$150 per session. Several, like Lakeshore Sport & Fitness's water classes elsewhere on this site, offer a free first class, but cooking schools generally don't.",
+      },
+      {
+        question: "Do I need experience to take a cooking class?",
+        answer:
+          "No. Every school listed here offers classes for beginners, and demonstration-style classes (where you watch and taste rather than cook yourself) are a good option if you'd rather not stand at a stove the whole time.",
+      },
+      {
+        question: "Where are most senior-friendly cooking classes in Chicagoland?",
+        answer:
+          "Chicago (Lincoln Square, Lincoln Park, and Michigan Avenue) and the western suburbs (Glen Ellyn and Naperville) currently have the most options. Check each listing's registration link for the current class calendar.",
+      },
+    ],
+  },
 ];
 
 export function activityPageBySlug(slug: string): ActivityPageDef | undefined {

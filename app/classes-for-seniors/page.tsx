@@ -2,7 +2,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const DESCRIPTION =
-  "A routing hub for lifelong-learning programs for seniors across Chicagoland — art classes, computer classes, book clubs, and language classes, plus ceramics woven into the same venues.";
+  "A routing hub for lifelong-learning programs for seniors across Chicagoland — art classes, computer classes, book clubs, language classes, and cooking classes, plus ceramics woven into the same venues.";
 
 export const metadata = {
   title: "Classes for Seniors in Chicagoland",
@@ -12,11 +12,13 @@ export const metadata = {
 };
 
 // A hub earns its URL by routing, not by re-listing — no ItemList here.
-// Most lifelong-learning-tagged listings already live on one of these four
-// child pages, so duplicating that content here would just compete with
-// them. Languages cleared the 10+ metro gate in Phase 3 (grew from 6 to 14)
-// and got its own page; ceramics (5) still hasn't, so it stays named in
-// prose below instead of turned into a dead link.
+// Most lifelong-learning-tagged listings already live on one of these child
+// pages, so duplicating that content here would just compete with them.
+// Languages cleared the 10+ metro gate in Phase 3 (grew from 6 to 14) and
+// got its own page; cooking classes (5) is a deliberate exception to that
+// gate for search volume (~990/mo, see lib/activityPages.ts); ceramics (5)
+// still hasn't gotten one, so it stays named in prose below instead of
+// turned into a dead link.
 const CHILDREN = [
   {
     href: "/activities/art-classes-for-seniors",
@@ -41,6 +43,12 @@ const CHILDREN = [
     label: "Language Classes for Seniors",
     blurb:
       "Including Skokie Public Library's Mango Languages access and Indian Prairie Public Library's ESL instruction.",
+  },
+  {
+    href: "/activities/cooking-classes-for-seniors",
+    label: "Cooking Classes for Seniors",
+    blurb:
+      "Including The Chopping Block's Lincoln Square school and Marcel's Culinary Experience in Glen Ellyn.",
   },
 ];
 
