@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Breadcrumbs from "./Breadcrumbs";
 import { TOTAL_GYM_COUNT } from "@/lib/medicareGyms";
+import { getPublishedListingsSafe } from "@/lib/db";
 
 type LobbyCard = {
   icon: string;
@@ -8,6 +9,8 @@ type LobbyCard = {
   value: string;
   href?: string;
   count?: string;
+  // Activity tag to count live listings for; overrides `count`.
+  tag?: string;
 };
 
 const CARDS: LobbyCard[] = [
@@ -23,25 +26,38 @@ const CARDS: LobbyCard[] = [
     title: "Indoor Pickleball & Courts",
     value: "Drop-in courts, leagues, and lessons across Chicagoland",
     href: "/activities/pickleball-for-seniors",
-    count: "56 listings",
+    tag: "pickleball",
   },
   {
     icon: "🧘",
-    title: "Gentle Yoga & Tai Chi",
-    value: "Low-impact classes built for balance and flexibility",
+    title: "Gentle & Chair Yoga",
+    value: "Low-impact yoga for flexibility, balance and relaxation",
     href: "/activities/yoga-for-seniors",
-    count: "45 listings",
+    tag: "yoga",
+  },
+  {
+    icon: "☯️",
+    title: "Tai Chi & Qigong",
+    value: "Slow, flowing movement classes for balance and calm",
+    href: "/activities/tai-chi-for-seniors",
+    tag: "tai-chi",
   },
   {
     icon: "🏊",
     title: "Water Aerobics & Senior Swim",
     value: "Warm-water classes and open senior swim hours",
     href: "/activities/water-aerobics-for-seniors",
-    count: "32 listings",
+    tag: "water-aerobics",
   },
 ];
 
-export default function FitnessLobby() {
+export default async function FitnessLobby() {
+  const listings = await getPublishedListingsSafe();
+  const countFor = (tag: string) =>
+    listings.filter((l) => Array.isArray(l.activities) && (l.activities as string[]).includes(tag)).length;
+  // If the DB is unreachable the list is empty: show no count rather than "0 listings".
+  const cards = CARDS.map((c) => (c.tag && listings.length > 0 ? { ...c, count: `${countFor(c.tag)} listings` } : c));
+
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
       <Breadcrumbs
@@ -69,7 +85,7 @@ export default function FitnessLobby() {
       </p>
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {CARDS.map((card) =>
+        {cards.map((card) =>
           card.href ? (
             <Link
               key={card.title}
