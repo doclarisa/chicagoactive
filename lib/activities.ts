@@ -17,6 +17,7 @@ export const ACTIVITIES = [
   { slug: "golf", label: "Golf" },
   { slug: "art-classes", label: "Art Classes" },
   { slug: "ceramics", label: "Ceramics" },
+  { slug: "cooking-classes", label: "Cooking Classes" },
   { slug: "music-chorus", label: "Music & Chorus" },
   { slug: "dance", label: "Dance" },
   { slug: "computer-classes", label: "Computer Classes" },

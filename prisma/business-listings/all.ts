@@ -1,0 +1,249 @@
+// Business listings (business link pilot, Dec 2026). Private businesses are
+// listed free, labelled operatorType "business" (shown as a "Business" badge),
+// and carry only what their own site (or the noted source) says.
+// Safe to re-run any time -- it upserts by slug and touches nothing else:
+//   npx tsx prisma/business-listings/all.ts
+import "dotenv/config";
+import { PrismaClient, Prisma } from "../../app/generated/prisma/client";
+import { PrismaNeon } from "@prisma/adapter-neon";
+
+const VERIFIED = new Date("2026-12-15");
+
+type Biz = {
+  name: string;
+  slug: string;
+  description: string;
+  category: string;
+  activities: string[];
+  neighborhood: string;
+  county: string;
+  city: string;
+  citySlug: string;
+  sourceUrl: string;
+  registration: string;
+  registrationUrl: string;
+  beginnerFriendly: boolean;
+};
+
+const LISTINGS: Biz[] = [
+  // ---------- Tai chi ----------
+  {
+    name: "Chicago Tai Chi",
+    slug: "chicago-tai-chi",
+    description:
+      'A downtown Chicago tai chi and qigong school led by head instructor Chris Cinnamon. Its "Tai Chi for Balance" online course is aimed at people concerned about balance or who have had a recent fall, and it also offers a free video lesson series, an in-person membership and private instruction. Classes are available in person and online, so it works even if getting downtown is hard. Check the website for the current class schedule and prices.',
+    category: "pickleball-fitness",
+    activities: ["tai-chi"],
+    neighborhood: "Downtown Chicago (and online)",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://www.chicagotaichi.org/",
+    registration: "See class schedule and online courses at chicagotaichi.org",
+    registrationUrl: "https://www.chicagotaichi.org/",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Body & Brain Yoga Tai Chi - Skokie",
+    slug: "body-and-brain-yoga-tai-chi-skokie",
+    description:
+      "A Skokie studio on Dempster Street (between Crawford and McCormick) teaching Qigong & Tai Chi classes for all levels, alongside its yoga, core and energy-movement classes. Many classes are offered both in the studio and online. Call or check the studio page for the current weekly schedule.",
+    category: "pickleball-fitness",
+    activities: ["tai-chi"],
+    neighborhood: "Skokie",
+    county: "Cook",
+    city: "Skokie",
+    citySlug: "skokie",
+    sourceUrl: "https://www.bodynbrain.com/tai-chi/il/skokie",
+    registration: "3421 Dempster St, Skokie. Call (847) 562-9642 or book on the studio page",
+    registrationUrl: "https://www.bodynbrain.com/tai-chi/il/skokie",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Chenjiagou Taijiquan USA - Chicago",
+    slug: "chenjiagou-taijiquan-usa-chicago",
+    description:
+      "A traditional Chen-style tai chi (Taijiquan) school, formerly known as Hyde Park Taijiquan, teaching in Chicago since 1996. Instructors include Andy Loria and Julie Stauffer, with evening classes in Hyde Park and North Park covering silk-reeling exercises, forms and push hands. Contact the school to confirm the current class nights.",
+    category: "pickleball-fitness",
+    activities: ["tai-chi"],
+    neighborhood: "Hyde Park and North Park",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://www.mapquest.com/us/illinois/chenjiagou-taijiquan-367258825",
+    registration: "1525 E 55th St, Suite 302, Chicago. Contact the school for current class times",
+    registrationUrl: "https://www.mapquest.com/us/illinois/chenjiagou-taijiquan-367258825",
+    beginnerFriendly: false,
+  },
+  // ---------- Water aerobics ----------
+  {
+    name: "Chicago Athletic Clubs - Pool Classes",
+    slug: "chicago-athletic-clubs-pool-classes",
+    description:
+      "Chicago Athletic Clubs runs pool group fitness classes at five of its clubs: Evanston, Lincoln Square, Lakeview, Lincoln Park and West Loop. Its lineup includes Aqua Zumba and Aqua: Movement, which the club describes as a good water workout for seniors, people with minor injuries, or anyone getting back in shape. Classes are part of club membership; see the pool class schedules on its site.",
+    category: "pickleball-fitness",
+    activities: ["water-aerobics"],
+    neighborhood: "Evanston, Lincoln Square, Lakeview, Lincoln Park and West Loop",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://www.chicagoathleticclubs.com/services/pool-classes",
+    registration: "Membership club; see pool class schedules on its website",
+    registrationUrl: "https://www.chicagoathleticclubs.com/services/pool-classes",
+    beginnerFriendly: true,
+  },
+  {
+    name: "FFC (Fitness Formula Clubs) - Aquatics",
+    slug: "ffc-fitness-formula-clubs-aquatics",
+    description:
+      "FFC's Chicago-area clubs include indoor and outdoor pools with aqua fitness classes, swim lessons and lap swimming. The club pitches swimming and water workouts as low-impact, full-body exercise for all ages and fitness levels. Classes are a club membership benefit; check which locations have a pool.",
+    category: "pickleball-fitness",
+    activities: ["water-aerobics"],
+    neighborhood: "Chicago and suburbs (several clubs)",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://ffc.com/aquatics",
+    registration: "Membership club; see the aquatics page for pool locations and classes",
+    registrationUrl: "https://ffc.com/aquatics",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Midtown Chicago - Aqua Fitness",
+    slug: "midtown-chicago-aqua-fitness",
+    description:
+      "Midtown Chicago has heated indoor and outdoor pools (the outdoor pool is open May through October) and offers aqua fitness classes that use the water's resistance to build strength, endurance and mobility. Classes are for members; see the club's aquatics page for details.",
+    category: "pickleball-fitness",
+    activities: ["water-aerobics"],
+    neighborhood: "Chicago",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://www.midtown.com/help-center/chicago-aquatics/",
+    registration: "Membership club; see the aquatics page",
+    registrationUrl: "https://www.midtown.com/help-center/chicago-aquatics/",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Lakeshore Sport & Fitness - Aqua Classes",
+    slug: "lakeshore-sport-fitness-aqua-classes",
+    description:
+      "Lakeshore Sport & Fitness offers water fitness classes using water dumbbells for extra resistance, with friendly instructors and all fitness levels welcome. The club advertises your first class as free. Swimwear required; see the club's site for locations with pools and the class schedule.",
+    category: "pickleball-fitness",
+    activities: ["water-aerobics"],
+    neighborhood: "Chicago",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://lakeshoresf.com/?p=54220",
+    registration: "First class free; see website for schedule",
+    registrationUrl: "https://lakeshoresf.com/?p=54220",
+    beginnerFriendly: true,
+  },
+  // ---------- Cooking classes ----------
+  {
+    name: "The Chopping Block",
+    slug: "the-chopping-block-cooking-school",
+    description:
+      "A Lincoln Square recreational cooking school with hands-on cooking classes, multi-day boot camps, and wine, spirits and cocktail classes led by sommeliers and mixologists. A good pick for learning new skills with a group, or for a special outing with family. It also posts free how-to videos and recipes online.",
+    category: "arts-culture",
+    activities: ["cooking-classes"],
+    neighborhood: "Lincoln Square",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://www.thechoppingblock.com/",
+    registration: "4747 N Lincoln Ave, Chicago. Book online or call 773-472-6700",
+    registrationUrl: "https://www.thechoppingblock.com/",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Marcel's Culinary Experience",
+    slug: "marcels-culinary-experience",
+    description:
+      "A Glen Ellyn cooking school and housewares shop offering classes for every skill level: hands-on technique classes, chef demonstrations, baking workshops, cocktail-party classes and private events. Demonstration classes are a good option if you'd rather watch and taste than stand at a stove the whole time.",
+    category: "arts-culture",
+    activities: ["cooking-classes"],
+    neighborhood: "Glen Ellyn",
+    county: "DuPage",
+    city: "Glen Ellyn",
+    citySlug: "glen-ellyn",
+    sourceUrl: "https://www.marcelsculinaryexperience.com/pages/about-our-classes",
+    registration: "490 N Main St, Glen Ellyn. Register online",
+    registrationUrl: "https://www.marcelsculinaryexperience.com/pages/about-our-classes",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Sur La Table - Cooking Classes (Chicago)",
+    slug: "sur-la-table-cooking-classes-chicago",
+    description:
+      "Sur La Table's Michigan Avenue kitchen store (3rd floor of the 900 North Michigan Shops) runs hands-on cooking classes for all levels in its in-store kitchen, and you go home with detailed recipes to recreate the dishes. It's easy to reach by CTA. Private classes are also available.",
+    category: "arts-culture",
+    activities: ["cooking-classes"],
+    neighborhood: "Gold Coast / Magnificent Mile",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://www.surlatable.com/locations/il/chicago/cooking-classes-126.html",
+    registration: "900 N Michigan Ave, Chicago. Browse and book classes online",
+    registrationUrl: "https://www.surlatable.com/locations/il/chicago/cooking-classes-126.html",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Sur La Table - Cooking Classes (Naperville)",
+    slug: "sur-la-table-cooking-classes-naperville",
+    description:
+      "Sur La Table's Naperville store offers immersive, hands-on cooking classes where everyone participates, whether you come on your own or with a guest. Browse the class calendar online.",
+    category: "arts-culture",
+    activities: ["cooking-classes"],
+    neighborhood: "Downtown Naperville",
+    county: "DuPage",
+    city: "Naperville",
+    citySlug: "naperville",
+    sourceUrl: "https://www.surlatable.com/store-details?StoreID=35",
+    registration: "Browse and book classes online",
+    registrationUrl: "https://www.surlatable.com/store-details?StoreID=35",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Whole Foods Market Lincoln Park - Cooking Classroom",
+    slug: "whole-foods-lincoln-park-cooking-classroom",
+    description:
+      "The Whole Foods Market Lincoln Park store has its own cooking classroom teaching classes for all skill levels, focused on making real food with ease and confidence. Register online or at the store's Customer Service Desk next to the bar.",
+    category: "arts-culture",
+    activities: ["cooking-classes"],
+    neighborhood: "Lincoln Park",
+    county: "Cook",
+    city: "Chicago",
+    citySlug: "chicago",
+    sourceUrl: "https://www.wholefoodsmarket.com/departments/unique-offerings/lincoln-park-cooking-school",
+    registration: "Register online or at the Lincoln Park store's Customer Service Desk",
+    registrationUrl: "https://www.wholefoodsmarket.com/departments/unique-offerings/lincoln-park-cooking-school",
+    beginnerFriendly: true,
+  },
+];
+
+async function main() {
+  const db = new PrismaClient({
+    adapter: new PrismaNeon({ connectionString: process.env.POSTGRES_URL_NON_POOLING! }),
+  });
+  for (const b of LISTINGS) {
+    const row = {
+      ...b,
+      operatorType: "business",
+      neighborhoodSlug: "",
+      cost: "PAID" as const,
+      days: Prisma.DbNull,
+      time: null,
+      lastVerified: VERIFIED,
+    };
+    await db.listing.upsert({ where: { slug: b.slug }, update: row, create: row });
+    console.log("upserted", b.slug);
+  }
+  console.log(`done: ${LISTINGS.length} business listings`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

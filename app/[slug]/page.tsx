@@ -8,6 +8,7 @@ import { CATEGORY_GUIDE_MAP } from "@/lib/categoryGuideMap";
 import { GUIDES } from "@/lib/guides";
 import CategoryBadge from "@/components/CategoryBadge";
 import CostBadge from "@/components/CostBadge";
+import BusinessBadge from "@/components/BusinessBadge";
 import ListingCard from "@/components/ListingCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Linkify from "@/components/Linkify";
@@ -66,11 +67,7 @@ function parseAddress(address: string) {
   return { streetAddress, addressLocality, addressRegion, postalCode };
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const listing = await getListingBySlug(slug);
   if (!listing) return {};
@@ -102,11 +99,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ListingDetail({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ListingDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const listing = await getListingBySlug(slug);
 
@@ -237,11 +230,10 @@ export default async function ListingDetail({
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <CategoryBadge category={listing.category} />
         <CostBadge cost={listing.cost} />
+        <BusinessBadge operatorType={listing.operatorType} />
       </div>
 
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-        {listing.name}
-      </h1>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{listing.name}</h1>
 
       <p className="mt-2 text-lg text-ink-muted">
         {listing.neighborhood ? `${listing.neighborhood}, ` : ""}
