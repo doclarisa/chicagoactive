@@ -23,6 +23,14 @@ type Biz = {
   registration: string;
   registrationUrl: string;
   beginnerFriendly: boolean;
+  // Optional details, set only when the business itself confirmed them.
+  days?: string[];
+  time?: string;
+  ageEligibility?: string;
+  perk?: string;
+  dropIn?: boolean;
+  registrationRequired?: boolean;
+  verified?: Date;
 };
 
 const LISTINGS: Biz[] = [
@@ -74,6 +82,31 @@ const LISTINGS: Biz[] = [
     registration: "1525 E 55th St, Suite 302, Chicago. Contact the school for current class times",
     registrationUrl: "https://www.mapquest.com/us/illinois/chenjiagou-taijiquan-367258825",
     beginnerFriendly: false,
+  },
+  {
+    // Details confirmed by the instructor (Ron) by email, Dec 15, 2026.
+    // He asked that only "north Arlington Heights" be shown -- no street address.
+    name: "Ageless Energy Qigong (Curative Hands)",
+    slug: "ageless-energy-qigong-curative-hands",
+    description:
+      "A small qigong group for adults 40 and over, led by Ron of Curative Hands at a private studio in north Arlington Heights. Classes meet Tuesday and Friday mornings, 7:30-8:30 AM. Your first two sessions are free, then it's $15 per session. There are no drop-ins: sign up first through the contact page on the Curative Hands website (you can email or text from there). The studio address isn't published.",
+    category: "pickleball-fitness",
+    activities: ["tai-chi"],
+    neighborhood: "North Arlington Heights",
+    county: "Cook",
+    city: "Arlington Heights",
+    citySlug: "arlington-heights",
+    sourceUrl: "https://www.curativehands.com/",
+    registration: "Sign up through the contact page at curativehands.com (email or text). No drop-ins",
+    registrationUrl: "https://www.curativehands.com/",
+    beginnerFriendly: true,
+    days: ["Tuesday", "Friday"],
+    time: "7:30-8:30 AM",
+    ageEligibility: "Adults 40+",
+    perk: "First two sessions free, then $15 per session",
+    dropIn: false,
+    registrationRequired: true,
+    verified: new Date("2026-12-15"),
   },
   // ---------- Water aerobics ----------
   {
@@ -227,15 +260,15 @@ async function main() {
   const db = new PrismaClient({
     adapter: new PrismaNeon({ connectionString: process.env.POSTGRES_URL_NON_POOLING! }),
   });
-  for (const b of LISTINGS) {
+  for (const { verified, days, time, ...b } of LISTINGS) {
     const row = {
       ...b,
       operatorType: "business",
       neighborhoodSlug: "",
       cost: "PAID" as const,
-      days: Prisma.DbNull,
-      time: null,
-      lastVerified: VERIFIED,
+      days: days ?? Prisma.DbNull,
+      time: time ?? null,
+      lastVerified: verified ?? VERIFIED,
     };
     await db.listing.upsert({ where: { slug: b.slug }, update: row, create: row });
     console.log("upserted", b.slug);
