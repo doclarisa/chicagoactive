@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ORGANIZED_TRIP_PROVIDERS } from "@/lib/organizedTrips";
-import { breadcrumbSchema } from "@/lib/schema";
+import {} from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import OrganizedTripProviderCard from "@/components/OrganizedTripProviderCard";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
@@ -28,11 +28,6 @@ export default function TourCompaniesPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       <Breadcrumbs crumbs={crumbs} />
 
       <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{TITLE}</h1>

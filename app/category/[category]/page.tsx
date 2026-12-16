@@ -57,7 +57,7 @@ export async function generateMetadata({
     const description =
       "Medicare fitness benefit gyms, indoor pickleball, gentle yoga, and water aerobics for active adults 50+ across the Chicago area.";
     return {
-      title,
+      title: { absolute: title },
       description,
       alternates: { canonical: `/category/${cat.slug}` },
       openGraph: { title, description },
@@ -75,7 +75,7 @@ export async function generateMetadata({
     const description =
       "Free friendly-visitor and phone-buddy programs for isolated older adults across Chicagoland, grouped by county -- plus how to volunteer with each one.";
     return {
-      title,
+      title: { absolute: title },
       description,
       alternates: { canonical: `/category/${cat.slug}` },
       openGraph: { title, description },
@@ -93,7 +93,9 @@ export async function generateMetadata({
   const title = `${freePrefix}${noun} in Chicagoland (${year})${countSuffix}`;
   const description = `Free and low-cost ${cat.label.toLowerCase()} for active adults 50+ across the Chicago area.`;
   return {
-    title,
+    // absolute: drop the brand-suffix template -- these titles are already
+    // close to Google's ~60-char display budget.
+    title: { absolute: title },
     description,
     alternates: { canonical: `/category/${cat.slug}` },
     openGraph: { title, description },

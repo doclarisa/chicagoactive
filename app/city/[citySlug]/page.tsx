@@ -59,7 +59,9 @@ export async function generateMetadata({
   const title = `${freePrefix}Senior Activities in ${city.name} (${year})${countSuffix}`;
   const description = truncateAtWord(city.intro, 155);
   return {
-    title,
+    // absolute: drop the brand-suffix template -- these titles are already
+    // close to Google's ~60-char display budget.
+    title: { absolute: title },
     description,
     alternates: { canonical: `/city/${city.slug}` },
     openGraph: { title, description },

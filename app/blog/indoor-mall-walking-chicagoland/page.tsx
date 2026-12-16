@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { breadcrumbSchema, articleSchema } from "@/lib/schema";
+import { articleSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { BLOG_POSTS } from "@/lib/blog";
 
@@ -85,11 +85,6 @@ export default function IndoorMallWalkingPost() {
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger
@@ -182,7 +177,11 @@ export default function IndoorMallWalkingPost() {
         </p>
         <p className={P}>
           <strong>Before you go:</strong> ask guest services whether the walking club is still active
-          and which entrance to use. 203 Yorktown Center, Lombard ·{" "}
+          and which entrance to use. 203 Yorktown Center,{" "}
+          <Link href="/city/lombard" className="font-semibold text-flag-blue-ink underline">
+            Lombard
+          </Link>{" "}
+          ·{" "}
           <Ext href="https://yorktowncenter.com/about/">yorktowncenter.com</Ext>
         </p>
 
@@ -193,7 +192,9 @@ export default function IndoorMallWalkingPost() {
           height={1024}
         />
 
-        <h3 className={H3}>Gurnee Mills (Gurnee)</h3>
+        <h3 className={H3}>
+          Gurnee Mills (<Link href="/city/gurnee" className="text-flag-blue-ink underline">Gurnee</Link>)
+        </h3>
         <p className={P}>
           If you want distance, this is the place. Gurnee Mills is <strong>all on one level</strong> —
           no stairs, no escalators — and its main corridor runs about <strong>4,400 feet</strong>,
@@ -230,7 +231,10 @@ export default function IndoorMallWalkingPost() {
           park districts open their tracks to the public in winter.
         </p>
 
-        <h3 className={H3}>Lincoln-Way Indoor Tracks (New Lenox area)</h3>
+        <h3 className={H3}>
+          Lincoln-Way Indoor Tracks (
+          <Link href="/city/new-lenox" className="text-flag-blue-ink underline">New Lenox</Link> area)
+        </h3>
         <p className={P}>
           The New Lenox Park District opens the indoor tracks at <strong>Lincoln-Way West</strong> and{" "}
           <strong>Lincoln-Way Central</strong> high schools to adults 18 and older.
@@ -254,7 +258,10 @@ export default function IndoorMallWalkingPost() {
           <Ext href="https://www.newlenoxparks.org/lincoln-way-central-west-indoor-track/">Details →</Ext>
         </p>
 
-        <h3 className={H3}>Stephen D. Persinger Recreation Center (Geneva)</h3>
+        <h3 className={H3}>
+          Stephen D. Persinger Recreation Center (
+          <Link href="/city/geneva" className="text-flag-blue-ink underline">Geneva</Link>)
+        </h3>
         <p className={P}>
           This Geneva Park District center has a <strong>three-lane indoor walking and running
           track</strong>, and seniors get a real discount on a track-only pass:
@@ -404,11 +411,32 @@ export default function IndoorMallWalkingPost() {
             <span className="text-base text-ink-muted">Walking clubs for seniors across Chicagoland</span>
           </Link>
           <Link
+            href="/activities/fitness-classes-for-seniors"
+            className="flex flex-col gap-1 rounded-card bg-flag-blue-tint p-5 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
+          >
+            <span className="text-lg font-bold text-ink">Fitness Classes →</span>
+            <span className="text-base text-ink-muted">More indoor ways to stay active this winter</span>
+          </Link>
+          <Link
             href="/city/wood-dale"
             className="flex flex-col gap-1 rounded-card bg-flag-blue-tint p-5 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
           >
             <span className="text-lg font-bold text-ink">Wood Dale programs →</span>
             <span className="text-base text-ink-muted">More senior programs from the Wood Dale Park District</span>
+          </Link>
+          <Link
+            href="/city/geneva"
+            className="flex flex-col gap-1 rounded-card bg-flag-blue-tint p-5 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
+          >
+            <span className="text-lg font-bold text-ink">Geneva programs →</span>
+            <span className="text-base text-ink-muted">More senior programs from the Geneva Park District</span>
+          </Link>
+          <Link
+            href="/senior-activity-centers-chicagoland"
+            className="flex flex-col gap-1 rounded-card bg-flag-blue-tint p-5 no-underline ring-1 ring-black/5 transition-shadow hover:shadow-md"
+          >
+            <span className="text-lg font-bold text-ink">Senior Activity Centers →</span>
+            <span className="text-base text-ink-muted">Browse every county's senior centers</span>
           </Link>
         </div>
       </section>

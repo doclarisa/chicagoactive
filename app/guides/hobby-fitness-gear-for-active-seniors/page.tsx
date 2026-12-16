@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AFFILIATES } from "@/lib/affiliates";
-import { breadcrumbSchema } from "@/lib/schema";
+import {} from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import AffiliateLink from "@/components/AffiliateLink";
@@ -103,11 +103,6 @@ export default function HobbyFitnessGearPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       <Breadcrumbs crumbs={crumbs} />
 
       <div className="mt-4">

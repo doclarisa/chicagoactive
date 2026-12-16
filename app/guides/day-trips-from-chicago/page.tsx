@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DAY_TRIPS, type DayTrip } from "@/lib/dayTrips";
 import { ORGANIZED_TRIP_PROVIDERS, COUNTY_SPOKES } from "@/lib/organizedTrips";
-import { breadcrumbSchema, touristAttractionSchema, type FaqItem } from "@/lib/schema";
+import { touristAttractionSchema, type FaqItem } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AffiliateDisclosure from "@/components/AffiliateDisclosure";
 import AffiliateLink from "@/components/AffiliateLink";
@@ -69,11 +69,6 @@ export default function DayTripsPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       {DAY_TRIPS.map((trip) => (
         <script
           key={trip.slug}

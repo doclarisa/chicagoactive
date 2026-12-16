@@ -61,7 +61,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const listingRoutes: MetadataRoute.Sitemap = listings.map((l) => ({
     url: `${SITE_URL}/${l.slug}`,
-    lastModified: l.updatedAt,
+    // lastVerified (the fact-check date shown on the page itself, e.g.
+    // "Verified July 16, 2026") is the real freshness signal here -- not
+    // updatedAt, which only moves when the DB row is touched (a bulk
+    // import/seed run) and had hundreds of listings sharing one date.
+    lastModified: l.lastVerified,
     changeFrequency: "weekly",
     priority: 0.7,
   }));

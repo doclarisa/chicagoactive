@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GUIDES, INDEXED_GUIDE_SLUGS } from "@/lib/guides";
-import { breadcrumbSchema, itemListSchema } from "@/lib/schema";
+import { itemListSchema } from "@/lib/schema";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const TITLE = "Guides";
@@ -24,11 +24,6 @@ export default function GuidesIndexPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(crumbs)) }}
-      />
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger

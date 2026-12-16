@@ -52,10 +52,23 @@ export default async function Home() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-2xl text-center">
         <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-          Find your next Tuesday.
+          Senior Activities in Chicagoland
         </h1>
+        <p className="mt-2 text-xl font-semibold italic text-flag-blue-ink">Find your next Tuesday.</p>
         <p className="mt-4 text-lg text-ink-muted sm:text-xl">
-          A free directory of things to do for active adults 50+ across Chicagoland.
+          A free, joyful directory of park district programs, senior center events, library classes,
+          walking groups, pickleball, museum days, and day trips for active adults 50+ — browse{" "}
+          <Link href="/areas" className="font-semibold text-flag-blue-ink no-underline hover:underline">
+            city by city
+          </Link>{" "}
+          across Chicago and its suburbs, or jump straight into{" "}
+          <Link
+            href="/senior-activity-centers-chicagoland"
+            className="font-semibold text-flag-blue-ink no-underline hover:underline"
+          >
+            senior activity centers
+          </Link>{" "}
+          by county.
         </p>
 
         {/* One red CTA per screen — this is it. */}

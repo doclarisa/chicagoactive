@@ -38,7 +38,9 @@ export async function generateMetadata({
   const title = `${freePrefix}${cell.h1} (${year})${countSuffix}`;
   const description = `Free and low-cost ${cell.h1} — real listings, not a metro-wide sample.`;
   return {
-    title,
+    // absolute: drop the brand-suffix template -- these titles are already
+    // close to Google's ~60-char display budget.
+    title: { absolute: title },
     description,
     alternates: { canonical: `/activities/${cell.activitySlug}/${cell.countySlug}` },
     openGraph: { title, description },

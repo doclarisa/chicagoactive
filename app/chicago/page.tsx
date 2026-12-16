@@ -43,7 +43,9 @@ export async function generateMetadata() {
   const countSuffix = count > 0 ? ` — ${count} Program${count === 1 ? "" : "s"}` : "";
   const title = `${freePrefix}Senior Activities in Chicago (${year})${countSuffix}`;
   return {
-    title,
+    // absolute: drop the brand-suffix template -- keeps this well under
+    // Google's ~60-char display budget.
+    title: { absolute: title },
     description: DESCRIPTION,
     alternates: { canonical: "/chicago" },
     openGraph: { title, description: DESCRIPTION },
