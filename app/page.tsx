@@ -177,6 +177,14 @@ export default async function Home() {
             Prefer someone else drives? See senior bus trips from Chicago →
           </Link>
         </p>
+        <p className="mt-3">
+          <Link
+            href="/guides/senior-transportation-chicago"
+            className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+          >
+            No car? How to get around: free transit, Dial-a-Ride &amp; volunteer drivers →
+          </Link>
+        </p>
       </section>
       </main>
     </>

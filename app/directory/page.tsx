@@ -182,6 +182,16 @@ export default async function DirectoryPage({
         )}
       </form>
 
+      <p className="mt-4 text-base text-ink-muted">
+        Need a ride there?{" "}
+        <Link
+          href="/guides/senior-transportation-chicago"
+          className="font-semibold text-flag-blue-ink no-underline hover:underline"
+        >
+          See senior transportation options →
+        </Link>
+      </p>
+
       <p className="mt-6 text-base font-semibold text-ink-muted">
         {listings.length} result{listings.length === 1 ? "" : "s"}
       </p>

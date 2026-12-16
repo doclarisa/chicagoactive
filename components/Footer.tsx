@@ -12,6 +12,17 @@ export default function Footer() {
             About &amp; contact
           </Link>
         </p>
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          <Link href="/guides" className="text-flag-blue-ink underline">
+            All guides
+          </Link>
+          <Link href="/guides/free-events-calendar-chicagoland" className="text-flag-blue-ink underline">
+            Free events calendar
+          </Link>
+          <Link href="/guides/senior-transportation-chicago" className="text-flag-blue-ink underline">
+            Senior transportation
+          </Link>
+        </p>
       </div>
     </footer>
   );
