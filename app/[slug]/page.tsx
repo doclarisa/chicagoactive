@@ -67,7 +67,11 @@ function parseAddress(address: string) {
   return { streetAddress, addressLocality, addressRegion, postalCode };
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const listing = await getListingBySlug(slug);
   if (!listing) return {};
@@ -99,7 +103,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ListingDetail({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ListingDetail({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const listing = await getListingBySlug(slug);
 
@@ -233,7 +241,9 @@ export default async function ListingDetail({ params }: { params: Promise<{ slug
         <BusinessBadge operatorType={listing.operatorType} />
       </div>
 
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{listing.name}</h1>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        {listing.name}
+      </h1>
 
       <p className="mt-2 text-lg text-ink-muted">
         {listing.neighborhood ? `${listing.neighborhood}, ` : ""}
