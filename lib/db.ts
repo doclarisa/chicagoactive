@@ -66,7 +66,11 @@ const getListingBySlugCached = unstable_cache(
 // strings. Turn them back into Dates so callers can keep using
 // listing.lastVerified.toLocaleDateString() etc.
 export async function getListingBySlug(slug: string) {
-  const listing = await getListingBySlugCached(slug);
+  // A cached "not found" can outlive a newly added listing by up to an hour,
+  // so a miss is always re-checked against the database before we 404.
+  const listing =
+    (await getListingBySlugCached(slug)) ??
+    (await withDbRetry(() => prisma.listing.findUnique({ where: { slug } })));
   if (!listing) return null;
   return {
     ...listing,
