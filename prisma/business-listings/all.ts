@@ -319,6 +319,72 @@ const LISTINGS: Biz[] = [
     registrationUrl: "https://webergrillrestaurant.com/cooking-classes/",
     beginnerFriendly: true,
   },
+  // Small local tai chi and water-fitness businesses, added Dec 17, 2026 --
+  // each checked on the business's own site that day.
+  {
+    name: "Taichi Tao Center",
+    slug: "taichi-tao-center-oak-park",
+    description:
+      "One of the oldest tai chi schools in North America, founded in Oak Park in 1971 and the teaching headquarters of Master Waysun Liao. Newcomers of any level start in beginner classes with individual attention. Group classes meet on weeknights and weekends, and you can book a trial class ($60, paid in advance) during the Monday or Friday evening class at 7:00 PM. Email first to reserve a spot.",
+    category: "pickleball-fitness",
+    activities: ["tai-chi"],
+    neighborhood: "Oak Park",
+    county: "Cook",
+    city: "Oak Park",
+    citySlug: "oak-park",
+    sourceUrl: "https://taichitaocenter.com/taichi-classes/",
+    registration: "433 South Blvd, Oak Park. Email info@taichitaocenter.com or call 708-386-0266 to book a trial class",
+    registrationUrl: "https://taichitaocenter.com/taichi-classes/",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Traditional Taoist Martial Arts Academy",
+    slug: "traditional-taoist-martial-arts-academy",
+    description:
+      "Sifu Stephen Vick, who has studied for over 30 years under Grand Master Key Chun Song, teaches tai chi, Hsing I and qigong to adults. Group classes are $25 an hour: Wednesday mornings at 8:00 AM on the Evanston lakefront (at Grateful Yoga, 1108 Davis St, in bad weather) and Tuesday afternoons at The Aux Wellness Collective in Evanston. The academy has also added an Oak Park location at 40 Lake Street; see the site for its class times. Your first class is free; call or text to ask.",
+    category: "pickleball-fitness",
+    activities: ["tai-chi"],
+    neighborhood: "Evanston and Oak Park",
+    county: "Cook",
+    city: "Evanston",
+    citySlug: "evanston",
+    sourceUrl: "https://ttmaa.com/",
+    registration: "Call or text (773) 401-2704. First class free",
+    registrationUrl: "https://ttmaa.com/",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Glass Court Swim & Fitness - Water Aerobics",
+    slug: "glass-court-swim-fitness-water-aerobics",
+    description:
+      "An independent, family-friendly Lombard health club that has served the western suburbs for decades. It has an indoor pool open year-round and a heated outdoor pool with a sundeck (May to September), plus water aerobics and group fitness classes for members of all fitness levels and ages. Call or email for the current water aerobics schedule and guest options.",
+    category: "pickleball-fitness",
+    activities: ["water-aerobics"],
+    neighborhood: "Lombard",
+    county: "DuPage",
+    city: "Lombard",
+    citySlug: "lombard",
+    sourceUrl: "https://glasscourt.com/",
+    registration: "830 E Roosevelt Rd, Lombard. Call 630-629-3390 or email info@glasscourt.com",
+    registrationUrl: "https://glasscourt.com/",
+    beginnerFriendly: true,
+  },
+  {
+    name: "Wheaton Sport Center - Water Fitness",
+    slug: "wheaton-sport-center-water-fitness",
+    description:
+      "A neighborhood health club in Wheaton with two indoor pools: a six-lane lap pool and a warm therapy pool, plus a hot tub. Its water group fitness classes offer a low-impact workout that is easy on the joints, for all fitness levels. Classes are for members; book a tour to try the club.",
+    category: "pickleball-fitness",
+    activities: ["water-aerobics"],
+    neighborhood: "Wheaton",
+    county: "DuPage",
+    city: "Wheaton",
+    citySlug: "wheaton",
+    sourceUrl: "https://www.wheatonsportcenter.com/aquatics",
+    registration: "1000 W Prairie Ave, Wheaton. Call 630-690-0887 or email aquatics@wheatonsportcenter.com",
+    registrationUrl: "https://www.wheatonsportcenter.com/aquatics",
+    beginnerFriendly: true,
+  },
 ];
 
 async function main() {
