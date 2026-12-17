@@ -103,7 +103,7 @@ h1{{font-size:76px;line-height:1.02;font-weight:800;margin-top:10px}}
 .foot .site{{font-size:30px;font-weight:800;color:{BLUE_INK};text-align:right}}
 .foot .site small{{display:block;font-size:24px;color:{MUTED};font-weight:700}}
 </style></head><body>
-<div class="top"><div class="kicker">Active Chicagoland</div><h1>Free this week<br>in Chicagoland</h1><div class="range">{html.escape(data["range"])}</div></div>
+<div class="top"><div class="kicker">Active Chicagoland</div><h1>{html.escape(data.get("headline", "Free this week"))}<br>in Chicagoland</h1><div class="range">{html.escape(data["range"])}</div></div>
 <div class="list">{''.join(rows)}{more}</div>
 {also}
 <div class="foot"><div class="free">Free days</div><div class="site"><small>Hours, addresses &amp; booking:</small>chicagoactiveseniors.com</div></div>

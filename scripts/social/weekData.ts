@@ -21,7 +21,10 @@ import {
 } from "../../lib/eventAgenda";
 
 const PAGE_URL = "https://www.chicagoactiveseniors.com/guides/free-events-calendar-chicagoland";
-const MAX_LINES = 6;
+// Override with MAX_LINES=10 to fit a longer (e.g. holiday) issue on the image.
+const MAX_LINES = Number(process.env.MAX_LINES ?? 6);
+// Set when the range is longer than a week, so "Sat" can't mean two different days.
+let LONG_RANGE = false;
 
 type Line = { emoji: string; name: string; when: string; note: string; kind: "dated" | "weekly"; first: string };
 
@@ -42,6 +45,7 @@ function who(e: FreeEvent): string {
 /** ["2026-12-14","2026-12-15","2026-12-16"] → "Mon–Wed"; non-consecutive → "Mon, Wed & Fri". */
 function dayList(dates: string[]): string {
   if (dates.length === 1) return `${weekdayShort(dates[0])}, ${formatShort(dates[0])}`;
+  if (LONG_RANGE) return datedList(dates);
   const runs: string[][] = [];
   for (const d of dates) {
     const last = runs.at(-1);
@@ -53,6 +57,27 @@ function dayList(dates: string[]): string {
   return `${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
 }
 
+/** Long ranges: ["2026-12-20","2026-12-27"] → "Dec 20 & 27"; ["2026-12-18".."2026-12-20"] → "Dec 18–20". */
+function datedList(dates: string[]): string {
+  const runs: string[][] = [];
+  for (const d of dates) {
+    const last = runs.at(-1);
+    if (last && addDays(last.at(-1)!, 1) === d) last.push(d);
+    else runs.push([d]);
+  }
+  const day = (d: string) => String(Number(d.slice(8, 10)));
+  const sameMonth = dates[0].slice(0, 7) === dates.at(-1)!.slice(0, 7);
+  const label = (d: string, first: boolean) => (first || !sameMonth ? formatShort(d) : day(d));
+  const parts: string[] = [];
+  for (const r of runs) {
+    const first = parts.length === 0;
+    if (r.length >= 3) parts.push(`${label(r[0], first)}–${day(r.at(-1)!)}`);
+    else r.forEach((d, j) => parts.push(label(d, first && j === 0)));
+  }
+  if (parts.length === 1) return parts[0];
+  return `${parts.slice(0, -1).join(", ")} & ${parts.at(-1)}`;
+}
+
 function main() {
   const [arg, endArg] = process.argv.slice(2);
   const today = chicagoTodayIso();
@@ -60,6 +85,7 @@ function main() {
   const weekStart = endArg ? arg : arg ? mondayOf(arg) : addDays(mondayOf(today), 7);
   const weekEnd = endArg ?? addDays(weekStart, 6);
   const weekDates: string[] = [];
+  LONG_RANGE = weekEnd > addDays(weekStart, 6);
   for (let d = weekStart; d <= weekEnd; d = addDays(d, 1)) weekDates.push(d);
 
   // Social posts only include dates the organizer has confirmed — a guessed
@@ -119,7 +145,7 @@ function main() {
 
   const link = `${PAGE_URL}?utm_source=facebook&utm_medium=social&utm_campaign=weekly-free-days`;
   const caption = [
-    `Free this week in Chicagoland (${range}) 🎉`,
+    `${LONG_RANGE ? "Free in Chicagoland" : "Free this week in Chicagoland"} (${range}) 🎉`,
     "",
     ...lines.map((l) => `${l.emoji} ${l.name} – ${l.when}${l.note ? ` (${l.note})` : ""}`),
     ...(ongoingCaption.length ? ["", "Also going on now:", ...ongoingCaption] : []),
@@ -132,7 +158,8 @@ function main() {
     "#Chicago #ChicagoSeniors #FreeThingsToDoChicago #ActiveAging",
   ].join("\n");
 
-  console.log(JSON.stringify({ weekStart, weekEnd, range, lines: shown, hiddenCount: hidden, ongoing: ongoingShort, caption, link }, null, 2));
+  const headline = LONG_RANGE ? "Free over the holidays" : "Free this week";
+  console.log(JSON.stringify({ weekStart, weekEnd, range, headline, lines: shown, hiddenCount: hidden, ongoing: ongoingShort, caption, link }, null, 2));
 }
 
 main();
