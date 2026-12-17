@@ -188,7 +188,7 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
   },
   // Exception to the 10+ metro gate (see file header): "cooking classes
   // chicago" gets ~990 searches/month, a top-3 term in the pilot keyword
-  // list, which outweighs the thin 5-listing count. Compensate with a
+  // list, which outweighs the thin listing count (5 at launch, 9 as of Dec 17, 2026). Compensate with a
   // fuller hand-written intro/FAQ rather than a bare card dump.
   {
     slug: "cooking-classes-for-seniors",
@@ -210,7 +210,7 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
       {
         question: "Where are most senior-friendly cooking classes in Chicagoland?",
         answer:
-          "Chicago (Lincoln Square, Lincoln Park, and Michigan Avenue) and the western suburbs (Glen Ellyn and Naperville) currently have the most options. Check each listing's registration link for the current class calendar.",
+          "Chicago (Lincoln Square, Lincoln Park, Lakeview, and Michigan Avenue) and the western suburbs (Glen Ellyn, Naperville, Lombard, and St. Charles) have the most options, with more in Bannockburn on the North Shore and in Schaumburg and Orland Park. Check each listing's registration link for the current class calendar.",
       },
     ],
   },
