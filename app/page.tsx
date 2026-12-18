@@ -132,20 +132,17 @@ export default async function Home() {
           Browse by category
         </h2>
         <div className="mt-6">
-          <CategoryTiles />
-        </div>
-        <div className="mt-4 flex justify-center">
-          <Link
-            href="/classes-for-seniors"
-            className="flex min-h-24 w-52 flex-col items-center justify-center gap-1 rounded-card bg-cat-indigo-tint p-4 text-center no-underline"
-          >
-            <span className="text-3xl" aria-hidden="true">
-              🎨
-            </span>
-            <span className="text-sm font-bold text-cat-indigo-ink">
-              Cooking &amp; Art &amp; Dance Classes
-            </span>
-          </Link>
+          <CategoryTiles
+            extraTiles={[
+              {
+                href: "/classes-for-seniors",
+                icon: "🎨",
+                label: "Cooking & Art & Dance Classes",
+                tint: "bg-cat-indigo-tint",
+                ink: "text-cat-indigo-ink",
+              },
+            ]}
+          />
         </div>
       </section>
 
