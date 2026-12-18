@@ -196,6 +196,21 @@ export default async function Home() {
           </Link>
         </p>
       </section>
+
+      <section className="mt-16 text-center">
+        <h2 className="text-2xl font-extrabold tracking-tight text-ink">Need senior care instead?</h2>
+        <p className="mx-auto mt-3 max-w-xl text-lg text-ink-muted">
+          For assisted living, memory care, or supportive living, our sister site{" "}
+          <span className="font-semibold">Chicago Care for Seniors</span> is a free, honestly-vetted
+          directory across the same Chicagoland counties.
+        </p>
+        <a
+          href="https://chicagocareforseniors.com/"
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-pill border-2 border-flag-blue-ink px-6 text-base font-bold text-flag-blue-ink no-underline hover:bg-flag-blue-tint"
+        >
+          Visit Chicago Care for Seniors →
+        </a>
+      </section>
       </main>
     </>
   );
