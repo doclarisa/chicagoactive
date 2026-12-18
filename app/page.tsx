@@ -134,6 +134,14 @@ export default async function Home() {
         <div className="mt-6">
           <CategoryTiles />
         </div>
+        <p className="mt-4 text-center">
+          <Link
+            href="/activities/cooking-classes-for-seniors"
+            className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+          >
+            Love to cook? See cooking classes for seniors in Chicagoland →
+          </Link>
+        </p>
       </section>
 
       <section className="mt-16 text-center">
