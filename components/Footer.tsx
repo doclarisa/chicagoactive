@@ -23,6 +23,13 @@ export default function Footer() {
             Senior transportation
           </Link>
         </p>
+        <p className="mt-2">
+          Looking for senior care?{" "}
+          <a href="https://chicagocareforseniors.com/" className="text-flag-blue-ink underline">
+            See Chicago Care for Seniors
+          </a>
+          , our directory of assisted living, memory care, and supportive living communities.
+        </p>
       </div>
     </footer>
   );
