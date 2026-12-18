@@ -134,14 +134,19 @@ export default async function Home() {
         <div className="mt-6">
           <CategoryTiles />
         </div>
-        <p className="mt-4 text-center">
+        <div className="mt-4 flex justify-center">
           <Link
-            href="/activities/cooking-classes-for-seniors"
-            className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+            href="/classes-for-seniors"
+            className="flex min-h-24 w-52 flex-col items-center justify-center gap-1 rounded-card bg-cat-indigo-tint p-4 text-center no-underline"
           >
-            Love to cook? See cooking classes for seniors in Chicagoland →
+            <span className="text-3xl" aria-hidden="true">
+              🎨
+            </span>
+            <span className="text-sm font-bold text-cat-indigo-ink">
+              Cooking &amp; Art &amp; Dance Classes
+            </span>
           </Link>
-        </p>
+        </div>
       </section>
 
       <section className="mt-16 text-center">

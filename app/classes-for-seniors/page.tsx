@@ -2,7 +2,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const DESCRIPTION =
-  "A routing hub for lifelong-learning programs for seniors across Chicagoland — art classes, computer classes, book clubs, language classes, and cooking classes, plus ceramics woven into the same venues.";
+  "A routing hub for lifelong-learning programs for seniors across Chicagoland — art classes, computer classes, book clubs, language classes, cooking classes, and dance classes, plus ceramics woven into the same venues.";
 
 export const metadata = {
   title: "Classes for Seniors in Chicagoland",
@@ -49,6 +49,12 @@ const CHILDREN = [
     label: "Cooking Classes for Seniors",
     blurb:
       "Including The Chopping Block's Lincoln Square school and Marcel's Culinary Experience in Glen Ellyn.",
+  },
+  {
+    href: "/activities/dance-classes-for-seniors",
+    label: "Dance Classes for Seniors",
+    blurb:
+      "Including Arlington Heights Park District's Zumba Gold and line dancing, and Niles Senior Center's dance slate.",
   },
 ];
 
