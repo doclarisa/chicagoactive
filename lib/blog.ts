@@ -1,6 +1,7 @@
 export type BlogPost = {
   slug: string;
   title: string;
+  metaTitle?: string; // shorter <title> for search, when `title` alone is over Google's display budget
   dek: string;
   publishedDate: string; // ISO date, e.g. "2026-09-19"
   readingMinutes: number;
@@ -88,6 +89,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "brookfield-zoo-free-winter-days",
     title: "Brookfield Zoo Doesn't Close for Winter — It's Free in Jan. & Feb.",
+    metaTitle: "Brookfield Zoo Free Days: January & February",
     dek: "No, Brookfield Zoo Chicago doesn't close for winter -- it stays open, and every January and February it opens its gates for free. The crowds are gone, the polar bears are at their best, and if you can go on a weekday, it may be the best free outing in Chicagoland.",
     publishedDate: "2026-10-07",
     readingMinutes: 5,

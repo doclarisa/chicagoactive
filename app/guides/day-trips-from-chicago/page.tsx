@@ -28,6 +28,20 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// A few destinations have their own directory listing or city hub worth
+// surfacing here -- a direct, specific internal link beats none.
+const TRIP_INTERNAL_LINKS: Partial<Record<string, { href: string; label: string }>> = {
+  "chicago-botanic-garden": {
+    href: "/chicago-botanic-garden-senior-tuesdays",
+    label: "See the senior Tuesday parking & tram discount listing →",
+  },
+  "geneva-st-charles": { href: "/city/geneva", label: "More free & low-cost things to do in Geneva →" },
+  "naper-settlement-riverwalk": {
+    href: "/city/naperville",
+    label: "More free & low-cost things to do in Naperville →",
+  },
+};
+
 const REGION_LABELS: Record<DayTrip["region"], string> = {
   North: "North — Wisconsin & the North Shore",
   West: "West — Fox Valley & Galena",
@@ -274,6 +288,17 @@ export default function DayTripsPage() {
                           <p key={note}>Verify — {note}</p>
                         ))}
                       </div>
+                    )}
+
+                    {TRIP_INTERNAL_LINKS[trip.slug] && (
+                      <p className="mt-3">
+                        <Link
+                          href={TRIP_INTERNAL_LINKS[trip.slug]!.href}
+                          className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+                        >
+                          {TRIP_INTERNAL_LINKS[trip.slug]!.label}
+                        </Link>
+                      </p>
                     )}
 
                     <div className="mt-5 flex flex-wrap gap-3">

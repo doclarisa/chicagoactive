@@ -515,12 +515,12 @@ export function countyCounts(): Record<County, number> {
 export type GymSpokeSlug = "cook-county" | "dupage-county" | "other-areas";
 
 export const GYM_SPOKES: { slug: GymSpokeSlug; label: string; metaTitle: string; counties: County[] }[] = [
-  { slug: "cook-county", label: "Cook County", metaTitle: "Cook County SilverSneakers & Medicare Gyms", counties: ["Cook"] },
-  { slug: "dupage-county", label: "DuPage County", metaTitle: "DuPage County SilverSneakers & Medicare Gyms", counties: ["DuPage"] },
+  { slug: "cook-county", label: "Cook County", metaTitle: "SilverSneakers Gyms in Chicago & Cook County", counties: ["Cook"] },
+  { slug: "dupage-county", label: "DuPage County", metaTitle: "SilverSneakers Gyms in DuPage County", counties: ["DuPage"] },
   {
     slug: "other-areas",
     label: "Other Chicagoland Areas",
-    metaTitle: "Lake, Will, Kane, McHenry & Kendall Medicare Gyms",
+    metaTitle: "SilverSneakers Gyms in Lake, Will, Kane, McHenry & Kendall",
     counties: ["Lake", "Will", "Kane", "McHenry", "Kendall"],
   },
 ];

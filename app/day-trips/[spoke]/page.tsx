@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!spoke) return {};
   const description = `Park districts, townships, and senior centers running organized group day trips in ${spoke.label} — cost, who can join, and how to sign up, with links to each organizer's current schedule.`;
   return {
-    title: spoke.metaTitle,
+    title: { absolute: spoke.metaTitle },
     description,
     alternates: { canonical: `/day-trips/${spoke.slug}` },
     openGraph: { title: spoke.metaTitle, description },

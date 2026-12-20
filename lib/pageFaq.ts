@@ -40,7 +40,10 @@ function isFreeAnswer(stats: ReturnType<typeof computePageFaqStats>): string {
   if (freeCount === 0) {
     return "Not all of them. These are low-cost or paid programs with senior-friendly pricing — check each listing for its exact cost.";
   }
-  return `Most are. ${freeCount} of the ${total} programs listed here are completely free; the rest are low-cost, with the exact price on each listing.`;
+  // "Most" only when free listings are actually the majority -- otherwise
+  // the lead phrase itself would misstate the real split.
+  const lead = freeCount > total / 2 ? "Most are" : freeCount === total / 2 ? "About half are" : "Some are";
+  return `${lead}. ${freeCount} of the ${total} programs listed here are completely free; the rest are low-cost, with the exact price on each listing.`;
 }
 
 function registrationAnswer(stats: ReturnType<typeof computePageFaqStats>): string {

@@ -250,7 +250,7 @@ export const COUNTY_CELLS: CountyCellDef[] = [
     county: "Cook",
     h1: "Tech Help for Seniors in Cook County",
     intro:
-      "Oak Lawn Public Library's AgeOptions-funded program lends Chromebooks and runs technology training aimed at reducing social isolation for adults 60+, and Northbrook Public Library runs tech-help appointments and monthly technology classes through its dedicated Senior Services and Outreach program — two of 17 tech-help listings across suburban Cook County.",
+      "Oak Lawn Public Library's AgeOptions-funded program lends Chromebooks and runs technology training aimed at reducing social isolation for adults 60+, and Northbrook Public Library runs tech-help appointments and monthly technology classes through its dedicated Senior Services and Outreach program — two of 18 tech-help listings across suburban Cook County.",
   },
   {
     activitySlug: "tech-help-for-seniors",
@@ -259,7 +259,7 @@ export const COUNTY_CELLS: CountyCellDef[] = [
     county: "DuPage",
     h1: "Tech Help for Seniors in DuPage County",
     intro:
-      "Naperville Public Library's Senior Tech Club covers topics from cloud storage to AI for older adults, and Itasca Community Library runs an iPad Basics introductory tech class through its Adult Services department — two of 13 tech-help listings across DuPage County.",
+      "Naperville Public Library's Senior Tech Club covers topics from cloud storage to AI for older adults, and Itasca Community Library runs an iPad Basics introductory computer help class through its Adult Services department — two of 14 tech-help listings across DuPage County.",
   },
   {
     activitySlug: "book-clubs-for-seniors",

@@ -36,7 +36,7 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
     tag: "fitness-classes",
     h1: "Fitness Classes for Seniors in Chicagoland",
     intro:
-      "Round Lake Area Park District's Senior Activities program runs chair yoga, Zumba Gold, and seated Strength and Stretch out of the Robert W. Rolek Community Center, and Skokie Park District's Active Adults hub adds Tai Chi Chih plus both Active Adult and Deep Water Aerobics at the pool — two of 83 fitness listings spanning every county.",
+      "Round Lake Area Park District's Senior Activities program runs chair yoga, Zumba Gold, and seated Strength and Stretch out of the Robert W. Rolek Community Center, and Skokie Park District's Active Adults hub adds Tai Chi Chih plus both Active Adult and Deep Water Aerobics at the pool — two of 87 fitness listings spanning every county.",
     faqs: [
       {
         question: "Are fitness classes for seniors in Chicagoland actually free?",
@@ -65,7 +65,7 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
     tag: "day-trips",
     h1: "Day Trips for Seniors from Chicagoland",
     intro:
-      "Bolingbrook Park District runs extended bus tours like a Smoky Mountains trip, and Crystal Lake's Grand Oaks Active Senior Center organizes fee-based outings to shows, concerts, and casinos — a sample of 77 senior day-trip programs departing from park districts, townships, and senior centers across the region.",
+      "Bolingbrook Park District runs extended bus tours like a Smoky Mountains trip, and Crystal Lake's Grand Oaks Active Senior Center organizes fee-based outings to shows, concerts, and casinos — a sample of 73 senior day-trip programs departing from park districts, townships, and senior centers across the region.",
   },
   {
     slug: "senior-lunch-programs",
@@ -149,7 +149,24 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
     tag: "tech-help",
     h1: "Tech Help for Seniors in Chicagoland",
     intro:
-      "Barrington Area Council on Aging runs a Senior Planet series from AARP covering smartphones and online safety, and Yorkville Public Library offers one-on-one Tech Help sessions specifically for seniors alongside its Computer Classes — two of 39 dedicated tech-help listings across the region, distinct from structured computer classes.",
+      "Barrington Area Council on Aging runs a Senior Planet series from AARP covering smartphones and online safety, and Yorkville Public Library offers one-on-one Tech Help sessions specifically for seniors alongside its Computer Classes — two of 42 dedicated tech-help listings across the region, distinct from structured computer classes.",
+    faqs: [
+      {
+        question: "What's the difference between tech help and a computer class?",
+        answer:
+          "Tech help is one-on-one, bring-your-own-device help with whatever you're stuck on -- email, a phone app, video calls with grandkids. A computer class is a scheduled group session following a set curriculum. Many libraries, like Yorkville Public Library, offer both separately.",
+      },
+      {
+        question: "Do I need to bring my own device?",
+        answer:
+          "Usually, yes -- most tech-help sessions are built around helping you with your own phone, tablet, or laptop. A few locations lend devices (check each listing), but bringing your own means you'll remember the help once you're home.",
+      },
+      {
+        question: "Is tech help for seniors free?",
+        answer:
+          "Nearly all of it. These are library- and township-run sessions, almost always free and open to residents and often non-residents too -- check each listing for any exceptions.",
+      },
+    ],
   },
   {
     slug: "pickleball-for-seniors",

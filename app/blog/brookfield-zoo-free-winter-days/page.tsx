@@ -32,11 +32,11 @@ const FAQS: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: POST.title,
+  title: { absolute: POST.metaTitle ?? POST.title },
   description: POST.dek,
   alternates: { canonical: `/blog/${POST.slug}` },
   openGraph: {
-    title: POST.title,
+    title: POST.metaTitle ?? POST.title,
     description: POST.dek,
     type: "article",
     images: [POST.heroImage],

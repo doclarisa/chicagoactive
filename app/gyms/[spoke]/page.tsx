@@ -16,6 +16,26 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Tier1GymCard from "@/components/Tier1GymCard";
 import Tier2ChainCard from "@/components/Tier2ChainCard";
 import Tier3List from "@/components/Tier3List";
+import PageFaq from "@/components/PageFaq";
+import type { FaqItem } from "@/lib/schema";
+
+const GYM_FAQS: FaqItem[] = [
+  {
+    question: "Is a SilverSneakers gym membership free?",
+    answer:
+      "SilverSneakers itself doesn't charge a membership fee, but it's a benefit bundled into some Medicare Advantage and supplement plans -- not all of them. Check your own plan's benefits, or search the official SilverSneakers gym finder to see if it's included.",
+  },
+  {
+    question: "What's the difference between SilverSneakers, Renew Active, and Silver&Fit?",
+    answer:
+      "They're competing fitness benefits offered through different Medicare Advantage and supplement plans, each with its own network of participating gyms. A gym may accept one, several, or none of them -- that's why each listing on this page states which programs it accepts, not just \"Medicare fitness.\"",
+  },
+  {
+    question: "How sure can I be that a gym on this list really takes my program?",
+    answer:
+      "It depends on the tier. \"Verified\" gyms had their program acceptance confirmed on the gym's own site or an official program finder. \"High confidence\" chains are documented at the chain level, not location by location. \"Reported, unconfirmed\" gyms are named on a third-party roundup only. Always confirm with the gym and your plan before you go, whatever tier it's in.",
+  },
+];
 
 export function generateStaticParams() {
   return GYM_SPOKES.map((s) => ({ spoke: s.slug }));
@@ -31,7 +51,8 @@ export async function generateMetadata({
   if (!spoke) return {};
   const description = `Gyms and recreation centers in ${spoke.label} that accept SilverSneakers, Renew Active, or Silver&Fit — sorted by confidence, with sources.`;
   return {
-    title: spoke.metaTitle,
+    // absolute: drop the brand-suffix template, same as the other hub pages.
+    title: { absolute: spoke.metaTitle },
     description,
     alternates: { canonical: `/gyms/${spoke.slug}` },
     openGraph: { title: spoke.metaTitle, description },
@@ -49,7 +70,7 @@ export default async function GymSpokePage({
 
   const inSpoke = (county: County) => gymSpokeSlugForCounty(county) === spoke.slug;
 
-  const tier1 = TIER1_GYMS.filter((g) => inSpoke(g.county));
+  const tier1 = TIER1_GYMS.filter((g) => inSpoke(g.county)).sort((a, b) => a.area.localeCompare(b.area));
   const tier2Chains = TIER2_CHAINS.map((chain) => ({
     ...chain,
     locations: chain.locations.filter((loc) => inSpoke(loc.county)),
@@ -118,6 +139,8 @@ export default async function GymSpokePage({
       )}
 
       <Tier3List gyms={tier3} sourceUrl={TIER3_SOURCE_URL} />
+
+      <PageFaq items={GYM_FAQS} />
 
       {tier1.length === 0 && tier2Chains.length === 0 && tier3.length === 0 && (
         <p className="mt-10 text-lg text-ink-muted">

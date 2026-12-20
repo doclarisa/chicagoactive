@@ -472,6 +472,17 @@ export default async function ListingDetail({
         </section>
       )}
 
+      {listing.category === "senior-center-events" && (
+        <p className="mt-6">
+          <Link
+            href="/senior-activity-centers-chicagoland"
+            className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+          >
+            See all senior activity centers in Chicagoland →
+          </Link>
+        </p>
+      )}
+
       <PageFaq items={faqItems} />
 
       {/* The exit ramp: one contextual link to affiliate content, never a

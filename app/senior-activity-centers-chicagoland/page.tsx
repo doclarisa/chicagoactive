@@ -57,11 +57,12 @@ const TITLE = "Senior Activity Centers in Chicagoland";
 export async function generateMetadata(): Promise<Metadata> {
   const all = await getPublishedListingsSafe();
   const centers = all.filter((l) => l.category === "senior-center-events");
-  const year = new Date().getFullYear();
-  const title = `${TITLE} (${year}) — ${centers.length} Centers`;
+  const title = `Senior Activity Centers in Chicago & Suburbs: ${centers.length} by County`;
   const description = `Every senior activity center in Chicagoland's free directory, grouped by county -- ${centers.length} senior centers and township senior offices with what they offer and a direct link to each one.`;
   return {
-    title,
+    // absolute: drop the brand-suffix template, same as the other hub
+    // pages -- this formula is already close to the ~60-char budget.
+    title: { absolute: title },
     description,
     alternates: { canonical: "/senior-activity-centers-chicagoland" },
     openGraph: { title, description },

@@ -13,7 +13,7 @@ const DESCRIPTION =
 const LAST_CHECKED = "December 15, 2026";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/guides/senior-transportation-chicago" },
   openGraph: { title: TITLE, description: DESCRIPTION, type: "article" },
