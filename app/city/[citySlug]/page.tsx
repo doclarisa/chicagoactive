@@ -199,6 +199,15 @@ export default async function CityPage({
 
       <PageFaq items={faqItems} />
 
+      <p className="mt-6">
+        <Link
+          href="/guides/senior-transportation-chicago"
+          className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+        >
+          Need a ride there? See free and low-cost senior rides in Chicagoland →
+        </Link>
+      </p>
+
       <section className="mt-14 border-t border-flag-blue-tint-2 pt-6">
         <Link
           href={`/day-trips/${countySpokeSlugForCounty(city.county as County)}`}

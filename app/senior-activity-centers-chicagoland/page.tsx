@@ -148,6 +148,15 @@ export default async function SeniorActivityCentersPage() {
         and schedules directly with each center.
       </p>
 
+      <p className="mt-6">
+        <Link
+          href="/guides/senior-transportation-chicago"
+          className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+        >
+          Need a ride there? See free and low-cost senior rides in Chicagoland →
+        </Link>
+      </p>
+
       <p className="mt-8">
         <Link href="/directory" className="text-base font-semibold text-flag-blue-ink no-underline hover:underline">
           ← Back to the free directory

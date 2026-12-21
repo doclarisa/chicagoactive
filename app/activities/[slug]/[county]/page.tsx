@@ -138,6 +138,15 @@ export default async function ActivityCountyPage({
           </ul>
         </section>
       )}
+
+      <p className="mt-6">
+        <Link
+          href="/guides/senior-transportation-chicago"
+          className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+        >
+          Need a ride there? See free and low-cost senior rides in Chicagoland →
+        </Link>
+      </p>
     </main>
   );
 }

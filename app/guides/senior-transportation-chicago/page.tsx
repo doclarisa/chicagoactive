@@ -7,9 +7,9 @@ import PageFaq from "@/components/PageFaq";
 // Every fact below was checked against the agency's own site on Dec 15, 2026
 // (NITA, Pace, Illinois Department on Aging) unless a line says otherwise.
 // Fares and rules change -- recheck the sources in SOURCES before editing.
-const TITLE = "Senior Transportation in Chicago and the Suburbs";
+const TITLE = "Free & Low-Cost Rides for Seniors in Chicago & Suburbs";
 const DESCRIPTION =
-  "How Chicagoland seniors get around without driving: free and reduced transit fares, Pace Dial-a-Ride in the suburbs, ADA paratransit and taxi rides, and volunteer drivers -- with who qualifies and how to sign up.";
+  "Who rides CTA, Pace and Metra free, who pays half fare, and how to book Dial-a-Ride, taxi, Uber and volunteer rides in Chicagoland.";
 const LAST_CHECKED = "December 15, 2026";
 
 export const metadata: Metadata = {
@@ -67,9 +67,14 @@ const OPTIONS = [
 
 const FAQS: FaqItem[] = [
   {
-    question: "Do seniors ride the CTA, Pace and Metra for free in Chicago?",
+    question: "Can seniors ride the bus for free in Chicago?",
     answer:
       "Not automatically. Free rides (the Ride Free permit) are for people 65+ or living with a disability who are enrolled in the Illinois Department on Aging's Benefit Access Program, which has an income limit. Everyone else 65 and older can get a Reduced Fare permit and pay about half the regular fare.",
+  },
+  {
+    question: "How can seniors get rides to medical appointments?",
+    answer:
+      "It depends on the need. If a disability affects your ability to use regular buses and trains, ADA paratransit covers any trip for $3.25 once you're certified through NITA Mobility Services. If you don't qualify for that, your township's Dial-a-Ride usually covers medical trips within its service area. For a free, door-to-door option specifically for appointments, a volunteer driver program -- like Connections to Care in the northwest suburbs or Senior Services Associates in McHenry and Kane counties -- is often the best fit, though drivers book up fast.",
   },
   {
     question: "Can I get a reduced fare before I turn 65?",

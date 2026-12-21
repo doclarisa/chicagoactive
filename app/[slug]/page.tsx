@@ -473,14 +473,24 @@ export default async function ListingDetail({
       )}
 
       {listing.category === "senior-center-events" && (
-        <p className="mt-6">
-          <Link
-            href="/senior-activity-centers-chicagoland"
-            className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
-          >
-            See all senior activity centers in Chicagoland →
-          </Link>
-        </p>
+        <>
+          <p className="mt-6">
+            <Link
+              href="/senior-activity-centers-chicagoland"
+              className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+            >
+              See all senior activity centers in Chicagoland →
+            </Link>
+          </p>
+          <p className="mt-3">
+            <Link
+              href="/guides/senior-transportation-chicago"
+              className="text-base font-semibold text-flag-blue-ink no-underline hover:underline"
+            >
+              Need a ride there? See free and low-cost senior rides in Chicagoland →
+            </Link>
+          </p>
+        </>
       )}
 
       <PageFaq items={faqItems} />
