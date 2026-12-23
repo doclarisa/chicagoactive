@@ -149,7 +149,7 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
     tag: "tech-help",
     h1: "Tech Help for Seniors in Chicagoland",
     intro:
-      "Barrington Area Council on Aging runs a Senior Planet series from AARP covering smartphones and online safety, and Yorkville Public Library offers one-on-one Tech Help sessions specifically for seniors alongside its Computer Classes — two of 42 dedicated tech-help listings across the region, distinct from structured computer classes.",
+      "Barrington Area Council on Aging runs a Senior Planet series from AARP covering smartphones and online safety, and Yorkville Public Library offers one-on-one computer help sessions specifically for seniors alongside its Computer Classes — two of 42 dedicated tech-help listings across the region, distinct from structured computer classes.",
     faqs: [
       {
         question: "What's the difference between tech help and a computer class?",
@@ -160,11 +160,6 @@ export const ACTIVITY_PAGES: ActivityPageDef[] = [
         question: "Do I need to bring my own device?",
         answer:
           "Usually, yes -- most tech-help sessions are built around helping you with your own phone, tablet, or laptop. A few locations lend devices (check each listing), but bringing your own means you'll remember the help once you're home.",
-      },
-      {
-        question: "Is tech help for seniors free?",
-        answer:
-          "Nearly all of it. These are library- and township-run sessions, almost always free and open to residents and often non-residents too -- check each listing for any exceptions.",
       },
     ],
   },

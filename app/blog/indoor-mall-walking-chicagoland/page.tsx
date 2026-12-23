@@ -167,6 +167,28 @@ export default function IndoorMallWalkingPost() {
 
         <h2 className={H2}>Where to Walk in Chicagoland</h2>
 
+        <h3 className={H3}>Walker Opening Hours at a Glance</h3>
+        <ul className={UL}>
+          <li>
+            <strong>Yorktown Center (Lombard):</strong> doors open at 8 a.m., seven days a week,
+            year-round (holiday hours may vary) — the only spot on this list with a confirmed,
+            published walker opening time.
+          </li>
+          <li>
+            <strong>Gurnee Mills:</strong> hours vary by season — call guest services to ask
+            whether walkers can come in before the stores open.
+          </li>
+          <li>
+            <strong>Lincoln-Way indoor tracks (New Lenox):</strong> open to adults 18+ on a fall
+            schedule through December 18 — see the full days and times below.
+          </li>
+          <li>
+            <strong>Your neighborhood mall:</strong> call guest services and ask the three
+            questions below — many open before the stores do, but it&apos;s almost never posted
+            online.
+          </li>
+        </ul>
+
         <h3 className={H3}>Yorktown Center (Lombard)</h3>
         <p className={P}>
           Yorktown welcomes mall walkers <strong>seven days a week, year-round</strong>, and its doors
