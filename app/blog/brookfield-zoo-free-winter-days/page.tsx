@@ -136,6 +136,18 @@ export default function BrookfieldZooFreeWinterDaysPost() {
             <strong>Hours:</strong> 10 a.m. – 4 p.m.
           </li>
         </ul>
+
+        <figure className="mt-6 -mx-4 overflow-hidden rounded-card sm:-mx-6">
+          <Image
+            src="/blog/brookfield-zoo-free-winter-days-calendar.png"
+            alt="A winter calendar marked with the zoo's free admission days"
+            width={1448}
+            height={1086}
+            className="h-auto w-full object-cover"
+            sizes="(min-width: 672px) 672px, 100vw"
+          />
+        </figure>
+
         <p className="mt-4 text-lg leading-relaxed text-ink">
           <strong>Heads up for this winter:</strong> the zoo sets a new free-day schedule every year,
           and it&apos;s typically announced in December. We&apos;ll update this post once the 2026–27

@@ -139,6 +139,17 @@ export default async function MostActiveSuburbPost() {
           </p>
         )}
 
+        <figure className="mt-6 -mx-4 overflow-hidden rounded-card sm:-mx-6">
+          <Image
+            src="/blog/most-active-suburb-chicagoland-lakefront.png"
+            alt="Active older adults walking together along a Chicagoland lakefront path"
+            width={1448}
+            height={1086}
+            className="h-auto w-full object-cover"
+            sizes="(min-width: 672px) 672px, 100vw"
+          />
+        </figure>
+
         <h2 className="mt-10 text-2xl font-extrabold tracking-tight text-ink">
           The Top {CHART_TOP_N}, By Programs Per Resident
         </h2>

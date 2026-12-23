@@ -103,7 +103,10 @@ const ENTRIES: Entry[] = [
     area: "Norridge Park District · Norridge",
     note: "Poker Club runs Tuesdays and Thursdays, free, no registration, no commitment — just show up. The same weekday lineup has a Pinochle tournament and Mahjong, but poker's the one that doesn't sound like a senior center activity at all.",
     sourceUrl: "https://www.norridgepk.com/programs/senior",
-    image: undefined,
+    image: "/blog/for-men-who-wont-go-to-a-senior-center-pub.png",
+    imageAlt: "A group of older men laughing together over drinks in a cozy pub-style room",
+    imageWidth: 1670,
+    imageHeight: 941,
   },
   {
     name: "⛳🎳 A Golf League and a Bowling League",
