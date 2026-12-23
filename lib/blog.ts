@@ -136,6 +136,14 @@ export const BLOG_POSTS: BlogPost[] = [
     heroImage: "/blog/indoor-mall-walking-chicagoland-hero.png",
   },
   {
+    slug: "indoor-winter-activities-chicagoland",
+    title: "Indoor Winter Activities for Seniors in Chicagoland",
+    dek: "A warm greenhouse, a library tech-help desk, a card table at the senior center -- the full roundup of what's open and indoors across Chicagoland this winter, beyond just walking.",
+    publishedDate: "2026-12-23",
+    readingMinutes: 6,
+    heroImage: "/blog/indoor-winter-activities-chicagoland-hero.png",
+  },
+  {
     slug: "winter-holiday-events-seniors-chicagoland-2026",
     title: "Holiday Lights, Markets, and Flower Shows: Chicagoland's Best Winter Events for Seniors (2026)",
     dek: "A 30th-anniversary Christkindlmarket, free Monday ZooLights, poinsettia-filled conservatories, and three big light trails -- here are the real dates, prices, and senior-friendly tips for Chicagoland's 2026 holiday season.",

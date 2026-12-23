@@ -420,6 +420,15 @@ export default function IndoorMallWalkingPost() {
           Hours, prices, and seasons change. We verified everything above in November 2026, but please
           call ahead before you go.
         </p>
+        <p className="mt-4 text-lg leading-relaxed text-ink">
+          Looking for more than walking?{" "}
+          <Link
+            href="/blog/indoor-winter-activities-chicagoland"
+            className="font-semibold text-flag-blue-ink underline"
+          >
+            See the full roundup of indoor winter activities in Chicagoland →
+          </Link>
+        </p>
       </article>
 
       <section className="mt-14 border-t border-flag-blue-tint-2 pt-8">
